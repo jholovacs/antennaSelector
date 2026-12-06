@@ -10,8 +10,8 @@ from dataclasses import dataclass, field
 from typing import Optional
 
 
-# 120x90: room for ESP32 antenna keep-out + 4x SRD + J2 clearance band
-BOARD_W_MM = 120.0
+# 130x90: 4× SRD @ 22 mm pitch without kissing ESP courtyard (module ~x≥96)
+BOARD_W_MM = 130.0
 BOARD_H_MM = 90.0
 
 
@@ -374,7 +374,9 @@ def build_parts() -> list[Part]:
             "1": "GND", "2": "UART0_RXD", "3": "UART0_TXD", "4": "+3V3_ESP",
             "5": "USB_DP", "6": "USB_DN", "7": "unconnected", "8": "unconnected",
             "9": "unconnected", "10": "unconnected", "11": "unconnected", "12": "unconnected",
-            "13": "DTR", "14": "RTS", "15": "unconnected", "16": "+5V_USB",
+            # VCC from board +5V (buck) so Freerouting can use the +5V pour;
+            # USB VBUS on J3 stays +5V_USB (tied locally) and does not need a ratsnest to U6.
+            "13": "DTR", "14": "RTS", "15": "unconnected", "16": "+5V",
         },
         sch_x=250, sch_y=55,
     ))
@@ -578,7 +580,7 @@ def build_parts() -> list[Part]:
     ))
 
     # Mounting holes (mechanical, no BOM electrical)
-    for i, (mx, my) in enumerate([(3.5, 3.5), (96.5, 3.5), (3.5, 76.5), (96.5, 76.5)], start=1):
+    for i, (mx, my) in enumerate([(3.5, 3.5), (126.5, 3.5), (3.5, 86.5), (126.5, 86.5)], start=1):
         parts.append(Part(
             f"H{i}", "MountingHole_M3", "Mechanical", "MountingHole",
             "MountingHole", "MountingHole_3.2mm_M3",

@@ -8,7 +8,7 @@ Callsign context: **KJ5SKJ**.
 
 | Item | Spec |
 |------|------|
-| Size | **120 × 90 mm** (expanded from 100×80 target for ESP32 keep-out + 4× SRD + J2 clearance) |
+| Size | **130 × 90 mm** (room for 4× SRD @ 22 mm pitch + ESP32 antenna keep-out + pluggable J2) |
 | Stackup | 4-layer: F.Cu / In1.Cu (GND) / In2.Cu (+12V_PWR) / B.Cu |
 | Thickness | 1.6 mm FR-4, 1 oz Cu |
 | Finish | ENIG (or HASL lead-free) |
@@ -84,9 +84,15 @@ cd hardware/at14-wifi-controller/scripts
 
 ## Notes / finish before PCBWay order
 
-- ESP32-WROOM-32E is rotated **270°** so the antenna keep-out faces the right edge (mostly off-board).
-- INA219 PCB pad map follows the **TI DCN datasheet** (A0/A1→GND → I2C `0x40`).
-- Power planes (`GND`, `+5V`, `+3V3`, `+12V_PROT`, `+12V_RELAY_BUS`) and per-channel NO fingers are zone-filled.
-- **GPIO / I2C / UART / EN / BOOT** are placed and net-assigned but left as ratsnest — finish with KiCad’s interactive router (push & shove) before fab. Dense Manhattan auto-route shorts on this pin field.
-- Re-run `kicad-cli pcb drc` after routing; clear courtyard/silk warnings (many are silk-over-copper / mask-bridge cosmetic).
-- Schematic uses embedded library symbols + net labels; open in Eeschema, tidy wiring, add no-connects on unused ESP pins, then re-run ERC.
+- Board is **130×90 mm** so 4× SRD relays (22 mm pitch), BOOT/EN buttons, and the ESP32 keep-out are not jammed together — Freerouting needs that air gap.
+- ESP32-WROOM-32E is rotated **270°** (antenna keep-out off the right edge).
+- INA219 pad map follows the **TI DCN datasheet** (A0/A1→GND → I2C `0x40`).
+- Power planes (`GND`, `+5V`, `+3V3`, `+12V_PROT`, `+12V_RELAY_BUS`) are zone-filled.
+
+### Routing status
+
+`run_freerouting.py` autoroutes the board then adds power pours / GND vias. **CH340 VCC (U6 pin 16) is on board `+5V`**, so USB serial works whenever 12 V is present — no ratsnest through the USB-C pad field.
+
+USB-C **VBUS** pads on J3 stay on `+5V_USB` (A/B pairs share sites). Tying the two VBUS columns across CC/D+/D− is optional for this host port; Freerouting may leave one VBUS–VBUS ratsnest — safe to ignore or bridge later with a 0 Ω in open copper.
+
+Silk/courtyard warnings are usually cosmetic; **shorts** are the ones that matter before fab.

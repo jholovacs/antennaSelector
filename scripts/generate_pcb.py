@@ -144,48 +144,44 @@ def generate_pcb() -> Path:
             nets[name] = ni
         return nets[name]
 
-    # Floorplan on 120x90 — keep clear band above J2 for Freerouting
-    # ESP at right, rot 270°, antenna keepout off right edge
+    # Floorplan 130x90 — bucks stay LEFT; channels start at x=28 so they don't collide.
+    # ESP @ (110,50) rot 270° → body ~x≥96.
     place = {
-        "J1": (10, 82), "F1": (28, 82), "D1": (46, 84), "Q1": (42, 76),
-        "C1": (54, 84), "C2": (48, 80),
-        "U2": (10, 64), "L1": (20, 64), "C3": (28, 67), "C4": (5, 67), "C5": (5, 61),
-        "R1": (28, 61), "R2": (32, 61),
-        "U3": (10, 52), "L2": (20, 52), "C6": (28, 55), "C7": (5, 55), "C8": (5, 49),
-        "R3": (28, 49),
-        "U1": (42, 64), "R100": (42, 71), "R4": (50, 60), "R5": (50, 57), "C9": (50, 67),
-        "U5": (62, 74), "C10": (70, 77), "C11": (70, 73), "C12": (56, 70),
-        "J3": (82, 84), "R6": (74, 85), "R7": (74, 82),
-        "U6": (74, 64),
-        "Q2": (78, 58), "Q3": (78, 53), "R8": (74, 58), "R9": (74, 53),
-        "SW1": (62, 48), "SW2": (70, 48),
-        "U4": (100, 50),
-        # Pluggable MSTBA on bottom edge (body ~+10.5 mm into board); keep clear band
-        "J2": (50.0, 2.2),
-        "H1": (3.5, 3.5), "H2": (116.5, 3.5), "H3": (3.5, 86.5), "H4": (116.5, 86.5),
+        "J1": (10, 82), "F1": (20, 85), "D1": (50, 88), "Q1": (36, 76),
+        "C1": (60, 88), "C2": (54, 82),
+        "U2": (10, 70), "L1": (20, 70), "C3": (26, 73), "C4": (5, 73), "C5": (5, 67),
+        "R1": (26, 67), "R2": (30, 67),
+        "U3": (10, 60), "L2": (20, 60), "C6": (26, 63), "C7": (5, 63), "C8": (5, 57),
+        "R3": (26, 57),
+        "U1": (40, 70), "R100": (46, 76), "R4": (48, 66), "R5": (48, 63), "C9": (48, 73),
+        "U5": (64, 78), "C10": (74, 82), "C11": (74, 77), "C12": (58, 74),
+        "J3": (95, 86), "R6": (84, 88), "R7": (84, 84),
+        "U6": (100, 68),
+        "Q2": (90, 64), "R8": (86, 64),
+        "Q3": (90, 58), "R9": (86, 58),
+        "SW1": (108, 82), "SW2": (118, 80),
+        "U4": (122, 50),
+        "J2": (55.0, 2.2),
+        "H1": (3.5, 3.5), "H2": (126.5, 3.5), "H3": (3.5, 86.5), "H4": (126.5, 86.5),
     }
     rotations = {"U4": 270.0}
 
     for ch in CHANNELS:
         n = ch["n"]
-        # 22 mm pitch keeps K4 clear of ESP body; columns stay left of x≈80
-        x = 12.0 + (n - 1) * 22.0
-        # Driver row — spread R / opto / FET to avoid SOP-4 courtyards
-        place[f"R{9+n}"] = (x - 7.0, 44)
-        place[f"U{6+n}"] = (x, 44)
-        place[f"Q{3+n}"] = (x + 8.0, 44)
-        place[f"R{13+n}"] = (x + 8.0, 39.5)
-        place[f"K{n}"] = (x, 28)
-        place[f"D{1+n}"] = (x + 12.5, 32)  # flyback clear of relay + FET
-        # Feedback isolators — clear of MSTBA body (~y≤13) and SRD courtyards
-        place[f"R{17+n}"] = (x - 7.0, 21)
-        place[f"ISO{n}"] = (x, 21)
-        place[f"R{21+n}"] = (x + 7.0, 21)
-        # Output clamp / RF / LED just above J2 body
-        place[f"D{5+n}"] = (x - 7.5, 16.5)
-        place[f"C{12+n}"] = (x - 2.5, 16.5)
-        place[f"LED{n}"] = (x + 2.5, 16.5)
-        place[f"R{25+n}"] = (x + 7.5, 16.5)
+        x = 22.0 + (n - 1) * 22.0  # 22,44,66,88
+        place[f"R{9+n}"] = (x - 6.0, 50)
+        place[f"U{6+n}"] = (x, 50)
+        place[f"Q{3+n}"] = (x + 8.0, 50)
+        place[f"R{13+n}"] = (x + 8.0, 45.5)
+        place[f"K{n}"] = (x, 30)
+        place[f"D{1+n}"] = (x + 1.95, 41.5)
+        place[f"R{17+n}"] = (x - 6.0, 19.5)
+        place[f"ISO{n}"] = (x, 19.5)
+        place[f"R{21+n}"] = (x + 6.0, 19.5)
+        place[f"D{5+n}"] = (x - 6.5, 15.0)
+        place[f"C{12+n}"] = (x - 1.5, 17.0)
+        place[f"LED{n}"] = (x + 3.5, 15.0)
+        place[f"R{25+n}"] = (x + 8.0, 17.0)
 
     fps = {}
     for p in build_parts():
@@ -221,19 +217,20 @@ def generate_pcb() -> Path:
     add_text(board, "+12V", 4, 76)
     add_text(board, "GND", 12, 76)
     add_text(board, "J1", 8, 74, 0.7)
-    # J2 pinout on pad centers (5.08 mm): 1=GND, 2..5 = ant coils
-    j2_x0, j2_pitch = 50.0, 5.08
+    j2_x0, j2_pitch = 55.0, 5.08
     for i, lab in enumerate(["1 GND", "2 ant1", "3 ant2", "4 ant3", "5 ant4"]):
         add_text(board, lab, j2_x0 + i * j2_pitch, 0.7, 0.55)
-    add_text(board, "J2 AT-14 OUT  (plug MSTB 2,5/5-ST)", 60.16, 14.2, 0.75)
+    add_text(board, "J2 AT-14 OUT  (plug MSTB 2,5/5-ST)", 65.16, 14.2, 0.75)
     add_text(board, "10m", j2_x0 + 1 * j2_pitch, 13.4, 0.55)
     add_text(board, "20m", j2_x0 + 2 * j2_pitch, 13.4, 0.55)
     add_text(board, "VU-V", j2_x0 + 3 * j2_pitch, 13.4, 0.55)
     add_text(board, "VU-H", j2_x0 + 4 * j2_pitch, 13.4, 0.55)
-    add_text(board, "AT-14 WiFi Controller  KJ5SKJ  Rev A  120x90", 40, 88.5, 0.95)
-    add_text(board, "ESP ANT", 112, 48, 0.7)
+    add_text(board, "BOOT", 100, 77, 0.7)
+    add_text(board, "EN", 114, 77, 0.7)
+    add_text(board, "AT-14 WiFi Controller  KJ5SKJ  Rev A  130x90", 45, 88.5, 0.95)
+    add_text(board, "ESP ANT", 122, 48, 0.7)
     for ch in CHANNELS:
-        add_text(board, ch["name"], 12 + (ch["n"] - 1) * 22, 32, 0.65)
+        add_text(board, ch["name"], 22 + (ch["n"] - 1) * 22, 34, 0.65)
 
     gnd = get_net("GND")
     p12 = get_net("+12V_PROT")
@@ -241,23 +238,23 @@ def generate_pcb() -> Path:
     p5 = get_net("+5V")
     p33 = get_net("+3V3")
 
-    xmax = 92.0
+    xmax = 107.0  # stop before ESP body (~x≥108.4 at U4=122)
     make_zone(board, gnd, pcbnew.In1_Cu, 1, 1, xmax, h - 1)
-    make_zone(board, p12, pcbnew.In2_Cu, 1, 48, 78, h - 1, clearance=0.35, min_w=0.4)
-    make_zone(board, relay, pcbnew.In2_Cu, 1, 18, xmax, 30, clearance=0.35, min_w=0.5, pri=1)
-    make_zone(board, gnd, pcbnew.F_Cu, 1, 1, xmax, h - 1)
-    make_zone(board, p33, pcbnew.B_Cu, 1, 1, 72, h - 1)
-    make_zone(board, gnd, pcbnew.B_Cu, 72, 1, xmax, h - 1)
-    # Wide +5V pour covering bucks + relay coils (helps Freerouting power nets)
-    make_zone(board, p5, pcbnew.F_Cu, 4, 24, xmax, 48, clearance=0.3, min_w=0.4, pri=1)
-    make_zone(board, relay, pcbnew.F_Cu, 4, 20, xmax, 33, clearance=0.3, min_w=0.5, pri=2)
+    make_zone(board, p12, pcbnew.In2_Cu, 1, 55, 80, h - 1, clearance=0.35, min_w=0.4)
+    make_zone(board, relay, pcbnew.In2_Cu, 18, 24, xmax, 40, clearance=0.35, min_w=0.5, pri=1)
+    zg = make_zone(board, gnd, pcbnew.F_Cu, 1, 1, xmax, h - 1)
+    try:
+        zg.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+    except Exception:
+        pass
+    make_zone(board, p33, pcbnew.B_Cu, 1, 1, 90, h - 1)
+    make_zone(board, gnd, pcbnew.B_Cu, 90, 1, w - 1, h - 1)
+    make_zone(board, p5, pcbnew.F_Cu, 18, 28, xmax, 55, clearance=0.35, min_w=0.4, pri=1)
+    make_zone(board, relay, pcbnew.F_Cu, 18, 26, xmax, 40, clearance=0.35, min_w=0.5, pri=2)
 
-    for x in range(10, 90, 14):
-        for y in (16.0, 36.0, 52.0, 68.0, 80.0):
+    for x in (12, 34, 56, 78, 100):
+        for y in (12.0, 22.0, 36.0, 56.0, 74.0, 82.0):
             add_via(board, float(x), float(y), gnd)
-
-    # Leave coil / USB / shunt as ratsnest — Freerouting handles them better than fixed stubs
-    # that collide with nearby pads (DRV / USB clearance).
 
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())

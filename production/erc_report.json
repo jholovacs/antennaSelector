@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-06T13:42:27",
+    "date": "2026-12-06T15:03:23",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -28,7 +28,7 @@
     "sheets": [
         {
             "path": "/",
-            "uuid_path": "/e17c3269-be30-4577-812d-224c921ba3af",
+            "uuid_path": "/be349d5b-b3b4-450a-9a90-8c1c7b97e2b5",
             "violations": [
                 {
                     "description": "Label not connected",
@@ -39,22 +39,7 @@
                                 "x": 24.92,
                                 "y": 140.0
                             },
-                            "uuid": "f474ae68-8b8a-4a92-a0cf-0ff0a7a81959"
-                        }
-                    ],
-                    "severity": "error",
-                    "type": "label_dangling"
-                },
-                {
-                    "description": "Label not connected",
-                    "items": [
-                        {
-                            "description": "Label 'GND'",
-                            "pos": {
-                                "x": 24.92,
-                                "y": 142.54
-                            },
-                            "uuid": "51196705-c7cb-498e-b7fe-ee49fab44dab"
+                            "uuid": "6ba90807-ba43-4e87-85d6-8e6970132b52"
                         }
                     ],
                     "severity": "error",
@@ -69,7 +54,7 @@
                                 "x": 25.0,
                                 "y": 81.19
                             },
-                            "uuid": "31887ac2-e357-4cda-89da-85adc8e6b4fe"
+                            "uuid": "ac85703e-7587-4872-af67-2beecfb0f7ef"
                         }
                     ],
                     "severity": "error",
@@ -84,7 +69,7 @@
                                 "x": 29.84,
                                 "y": 52.46
                             },
-                            "uuid": "88029129-65ae-44c4-9541-fa3bf382168e"
+                            "uuid": "ab481298-9b6b-415d-bddf-d6e3dbdccce2"
                         }
                     ],
                     "severity": "error",
@@ -94,12 +79,12 @@
                     "description": "Label not connected",
                     "items": [
                         {
-                            "description": "Label 'OPTO_A1'",
+                            "description": "Label 'NO1'",
                             "pos": {
                                 "x": 30.0,
-                                "y": -6.19
+                                "y": -83.81
                             },
-                            "uuid": "eac21136-fde8-4c57-914f-9b700f691e8e"
+                            "uuid": "944f3463-9c83-4aff-9ac5-ba1126252215"
                         }
                     ],
                     "severity": "error",
@@ -114,7 +99,7 @@
                                 "x": 32.38,
                                 "y": -92.54
                             },
-                            "uuid": "ccb0846d-5d00-41b4-a15e-b0af9d2d31fc"
+                            "uuid": "b8f4408e-3801-420b-9864-7d5538c51ebb"
                         }
                     ],
                     "severity": "error",
@@ -124,12 +109,27 @@
                     "description": "Label not connected",
                     "items": [
                         {
-                            "description": "Label 'NO1'",
+                            "description": "Label 'OPTO_A1'",
+                            "pos": {
+                                "x": 32.38,
+                                "y": -22.54
+                            },
+                            "uuid": "1f6296d6-2c85-46bc-8690-798aa96e0b8f"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "label_dangling"
+                },
+                {
+                    "description": "Label not connected",
+                    "items": [
+                        {
+                            "description": "Label 'COIL_LO1'",
                             "pos": {
                                 "x": 40.0,
-                                "y": -49.92
+                                "y": -52.46
                             },
-                            "uuid": "47e57e4b-b612-479a-a8fb-01b91af876d6"
+                            "uuid": "cc1effe6-35e6-44fb-a6a5-379c7b7e3dd3"
                         }
                     ],
                     "severity": "error",
@@ -144,7 +144,22 @@
                                 "x": 49.92,
                                 "y": -20.0
                             },
-                            "uuid": "2ad54a9a-7788-4f5f-8415-9b9026cba6c2"
+                            "uuid": "bd524396-4eb3-46d2-a1b8-417e3b62480e"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "label_dangling"
+                },
+                {
+                    "description": "Label not connected",
+                    "items": [
+                        {
+                            "description": "Label 'SW3'",
+                            "pos": {
+                                "x": 50.16,
+                                "y": 55.0
+                            },
+                            "uuid": "42059492-aeaa-4b9e-8efd-b9fdf30912ef"
                         }
                     ],
                     "severity": "error",
@@ -159,7 +174,7 @@
                                 "x": 50.16,
                                 "y": 57.54
                             },
-                            "uuid": "e99cbb6c-6518-49f6-986d-56b4fc7c47a9"
+                            "uuid": "2b765c13-ed30-496a-8166-0db90b03102c"
                         }
                     ],
                     "severity": "error",
@@ -174,7 +189,7 @@
                                 "x": 50.16,
                                 "y": 92.46
                             },
-                            "uuid": "2dbeee43-181c-4749-88ca-6ee718d819ab"
+                            "uuid": "859428cc-bc4b-490b-8d67-006adb70d198"
                         }
                     ],
                     "severity": "error",
@@ -189,7 +204,7 @@
                                 "x": 50.16,
                                 "y": 97.54
                             },
-                            "uuid": "a74aa0c8-a854-4d56-a384-737d65b8d2db"
+                            "uuid": "9d9e67a0-9c3d-4621-a79a-0384190ddf5a"
                         }
                     ],
                     "severity": "error",
@@ -204,7 +219,7 @@
                                 "x": 55.0,
                                 "y": 143.81
                             },
-                            "uuid": "289a99c5-0586-4d27-9021-38bd95afc5c5"
+                            "uuid": "d0e8e286-1bbd-4a36-9b1d-165f683c838e"
                         }
                     ],
                     "severity": "error",
@@ -214,42 +229,12 @@
                     "description": "Label not connected",
                     "items": [
                         {
-                            "description": "Label 'LED1'",
-                            "pos": {
-                                "x": 56.19,
-                                "y": -115.0
-                            },
-                            "uuid": "8188ee56-4092-4d65-ac22-79934abc610d"
-                        }
-                    ],
-                    "severity": "error",
-                    "type": "label_dangling"
-                },
-                {
-                    "description": "Label not connected",
-                    "items": [
-                        {
-                            "description": "Label 'COIL_LO1'",
-                            "pos": {
-                                "x": 57.54,
-                                "y": -25.08
-                            },
-                            "uuid": "b7d12a0d-a534-4dd1-884d-93359073b52a"
-                        }
-                    ],
-                    "severity": "error",
-                    "type": "label_dangling"
-                },
-                {
-                    "description": "Label not connected",
-                    "items": [
-                        {
-                            "description": "Label 'SW3'",
+                            "description": "Label '+3V3'",
                             "pos": {
                                 "x": 60.0,
-                                "y": 56.19
+                                "y": 63.81
                             },
-                            "uuid": "6541b0f7-667f-4742-9e30-946718fa7ef5"
+                            "uuid": "9fb009a3-b74d-48fb-ac3d-4d098aca2b69"
                         }
                     ],
                     "severity": "error",
@@ -264,7 +249,22 @@
                                 "x": 60.0,
                                 "y": 96.19
                             },
-                            "uuid": "ac9be595-90d1-4b0f-95d4-c4998068c805"
+                            "uuid": "26cd0900-6619-4039-9eff-d7ff763501f9"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "label_dangling"
+                },
+                {
+                    "description": "Label not connected",
+                    "items": [
+                        {
+                            "description": "Label 'LED1'",
+                            "pos": {
+                                "x": 70.0,
+                                "y": -111.19
+                            },
+                            "uuid": "3b776acc-184d-4570-af2e-a90b638aa3d8"
                         }
                     ],
                     "severity": "error",
@@ -276,10 +276,10 @@
                         {
                             "description": "Label '+5V'",
                             "pos": {
-                                "x": 60.0,
-                                "y": 103.81
+                                "x": 80.0,
+                                "y": 91.19
                             },
-                            "uuid": "50e3d9b4-4112-42e9-809a-fa1c65e2b7ba"
+                            "uuid": "12e98a79-bee7-4797-997b-5d8d62c0f158"
                         }
                     ],
                     "severity": "error",
@@ -289,12 +289,12 @@
                     "description": "Label not connected",
                     "items": [
                         {
-                            "description": "Label '+3V3'",
+                            "description": "Label 'GND'",
                             "pos": {
                                 "x": 80.0,
-                                "y": 51.19
+                                "y": 98.81
                             },
-                            "uuid": "efec8cc4-840f-4fd2-9acf-04df5541f102"
+                            "uuid": "6fb3bf6c-e8d8-45a4-985f-992b31fd5ff2"
                         }
                     ],
                     "severity": "error",
@@ -309,7 +309,7 @@
                                 "x": 100.0,
                                 "y": -83.81
                             },
-                            "uuid": "bfcefc9d-5f13-46c0-99c4-0cb169282973"
+                            "uuid": "568288f9-b4d9-447f-9ff9-83018e3f6190"
                         }
                     ],
                     "severity": "error",
@@ -321,10 +321,10 @@
                         {
                             "description": "Label 'FB_LED2'",
                             "pos": {
-                                "x": 102.38,
-                                "y": -92.54
+                                "x": 100.0,
+                                "y": -76.19
                             },
-                            "uuid": "4be0aee4-365e-439d-99b9-1eaba7ba1aec"
+                            "uuid": "cd50077b-fa4d-4091-b771-0b2ba3a8baa5"
                         }
                     ],
                     "severity": "error",
@@ -336,25 +336,10 @@
                         {
                             "description": "Label 'OPTO_A2'",
                             "pos": {
-                                "x": 102.38,
-                                "y": -22.54
+                                "x": 100.0,
+                                "y": -6.19
                             },
-                            "uuid": "7524c5c6-1823-412c-9eec-66f8200474e7"
-                        }
-                    ],
-                    "severity": "error",
-                    "type": "label_dangling"
-                },
-                {
-                    "description": "Label not connected",
-                    "items": [
-                        {
-                            "description": "Label 'DRV2'",
-                            "pos": {
-                                "x": 117.62,
-                                "y": -17.46
-                            },
-                            "uuid": "b61cf880-f4da-4a8f-a017-0ed3a0ae17db"
+                            "uuid": "5a675a85-8c08-4e9c-8f34-e4b412b80523"
                         }
                     ],
                     "severity": "error",
@@ -366,10 +351,25 @@
                         {
                             "description": "Label 'COIL_LO2'",
                             "pos": {
-                                "x": 121.19,
-                                "y": -55.0
+                                "x": 110.0,
+                                "y": -52.46
                             },
-                            "uuid": "8bb6a268-eb7f-4ff2-9ef9-0694ef81ab2f"
+                            "uuid": "fc17fa44-f613-43c5-b645-e4b2e830f300"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "label_dangling"
+                },
+                {
+                    "description": "Label not connected",
+                    "items": [
+                        {
+                            "description": "Label 'DRV2'",
+                            "pos": {
+                                "x": 125.0,
+                                "y": -38.81
+                            },
+                            "uuid": "c052dc18-0ee9-4d37-a01f-927a42c4a59b"
                         }
                     ],
                     "severity": "error",
@@ -384,7 +384,7 @@
                                 "x": 140.0,
                                 "y": -111.19
                             },
-                            "uuid": "87bfaba3-ce04-44d4-a361-98b448763bda"
+                            "uuid": "b20cfac0-04fe-4ea0-a2fd-05216e9db565"
                         }
                     ],
                     "severity": "error",
@@ -399,7 +399,7 @@
                                 "x": 150.0,
                                 "y": 129.84
                             },
-                            "uuid": "346534cc-fcf9-4168-ae7c-bfe79ba3c9f0"
+                            "uuid": "532c3de6-3860-40a8-8352-21c0cf0fddee"
                         }
                     ],
                     "severity": "error",
@@ -414,7 +414,7 @@
                                 "x": 150.0,
                                 "y": 150.16
                             },
-                            "uuid": "7794f2ba-7e9e-4e50-9390-f66a4ae036d2"
+                            "uuid": "065f841a-e25c-458f-b6e6-db57f7056a24"
                         }
                     ],
                     "severity": "error",
@@ -424,12 +424,12 @@
                     "description": "Label not connected",
                     "items": [
                         {
-                            "description": "Label 'NO3'",
+                            "description": "Label 'FB_LED3'",
                             "pos": {
                                 "x": 170.0,
-                                "y": -83.81
+                                "y": -76.19
                             },
-                            "uuid": "0263fbdb-4cf9-44ff-8a7c-dd9e348b08c3"
+                            "uuid": "e68809c9-3641-433d-bd38-939f5a715fe7"
                         }
                     ],
                     "severity": "error",
@@ -444,7 +444,7 @@
                                 "x": 170.0,
                                 "y": -6.19
                             },
-                            "uuid": "79f52108-66f7-4a57-876f-cfe9142650ea"
+                            "uuid": "3d02b09b-0e78-4a03-9bb5-c003d5d019f1"
                         }
                     ],
                     "severity": "error",
@@ -454,12 +454,12 @@
                     "description": "Label not connected",
                     "items": [
                         {
-                            "description": "Label 'FB_LED3'",
+                            "description": "Label 'NO3'",
                             "pos": {
-                                "x": 172.38,
-                                "y": -92.54
+                                "x": 180.0,
+                                "y": -55.0
                             },
-                            "uuid": "affea840-d613-47ae-9db4-6446db23c7a8"
+                            "uuid": "34ee3285-d12a-446f-abad-1bd2ba2dfe66"
                         }
                     ],
                     "severity": "error",
@@ -474,7 +474,7 @@
                                 "x": 180.0,
                                 "y": -52.46
                             },
-                            "uuid": "883e47ce-3cab-4a36-9de5-741891625965"
+                            "uuid": "616ac635-279f-4316-8f81-e253d092f980"
                         }
                     ],
                     "severity": "error",
@@ -486,10 +486,10 @@
                         {
                             "description": "Label 'DRV3'",
                             "pos": {
-                                "x": 189.92,
-                                "y": -20.0
+                                "x": 187.62,
+                                "y": -17.46
                             },
-                            "uuid": "1e18b489-2bab-410e-b641-068577b937ac"
+                            "uuid": "e85addbf-3b32-493f-ac62-864d1490bd2a"
                         }
                     ],
                     "severity": "error",
@@ -504,7 +504,7 @@
                                 "x": 196.19,
                                 "y": -115.0
                             },
-                            "uuid": "3cf0b923-49fc-42c1-9775-35fe2aca9ad7"
+                            "uuid": "c11464aa-01bc-4811-bc9c-0b59f2275a8c"
                         }
                     ],
                     "severity": "error",
@@ -514,12 +514,57 @@
                     "description": "Label not connected",
                     "items": [
                         {
-                            "description": "Label 'CC2'",
+                            "description": "Label '+5V_USB'",
                             "pos": {
-                                "x": 200.0,
-                                "y": 36.19
+                                "x": 235.24,
+                                "y": 44.76
                             },
-                            "uuid": "76027bfc-3963-4ef1-b961-cb4164ff50e3"
+                            "uuid": "07f39e80-8876-412e-a72a-d40d8f693c98"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "label_dangling"
+                },
+                {
+                    "description": "Label not connected",
+                    "items": [
+                        {
+                            "description": "Label '+5V_USB'",
+                            "pos": {
+                                "x": 235.24,
+                                "y": 44.76
+                            },
+                            "uuid": "1190d8d5-0b21-4bcd-a3dd-87a67e3c1d1c"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "label_dangling"
+                },
+                {
+                    "description": "Label not connected",
+                    "items": [
+                        {
+                            "description": "Label '+5V_USB'",
+                            "pos": {
+                                "x": 235.24,
+                                "y": 44.76
+                            },
+                            "uuid": "1a416fa9-8362-488d-8e75-744c94ee1f78"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "label_dangling"
+                },
+                {
+                    "description": "Label not connected",
+                    "items": [
+                        {
+                            "description": "Label '+5V_USB'",
+                            "pos": {
+                                "x": 235.24,
+                                "y": 44.76
+                            },
+                            "uuid": "9e0ee774-ab9e-4cf2-ac9c-e5d918b1670d"
                         }
                     ],
                     "severity": "error",
@@ -531,10 +576,10 @@
                         {
                             "description": "Label 'CC1'",
                             "pos": {
-                                "x": 200.0,
-                                "y": 46.19
+                                "x": 235.24,
+                                "y": 49.84
                             },
-                            "uuid": "49240e56-75c1-4529-af7e-cef468a6ef07"
+                            "uuid": "bfd0a28a-e3c6-474a-b0dc-3d3296c585de"
                         }
                     ],
                     "severity": "error",
@@ -544,12 +589,12 @@
                     "description": "Label not connected",
                     "items": [
                         {
-                            "description": "Label 'USB_DP'",
+                            "description": "Label 'CC2'",
                             "pos": {
-                                "x": 239.84,
-                                "y": 52.46
+                                "x": 235.24,
+                                "y": 52.38
                             },
-                            "uuid": "99d3f9c5-601c-48e1-a861-a2258c716a3e"
+                            "uuid": "e82a5b58-05c1-43a4-90b5-02dbcea4d192"
                         }
                     ],
                     "severity": "error",
@@ -561,10 +606,25 @@
                         {
                             "description": "Label 'USB_DN'",
                             "pos": {
-                                "x": 239.84,
-                                "y": 55.0
+                                "x": 235.24,
+                                "y": 60.0
                             },
-                            "uuid": "b89cf969-f0fe-4c7d-8c1b-4cb9b14e5d8a"
+                            "uuid": "15ab18a0-e06a-4f21-b09c-45e9716110d0"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "label_dangling"
+                },
+                {
+                    "description": "Label not connected",
+                    "items": [
+                        {
+                            "description": "Label 'USB_DP'",
+                            "pos": {
+                                "x": 235.24,
+                                "y": 62.54
+                            },
+                            "uuid": "b960b661-a316-416f-874c-8883df69c157"
                         }
                     ],
                     "severity": "error",
@@ -579,7 +639,7 @@
                                 "x": 240.0,
                                 "y": -6.19
                             },
-                            "uuid": "5842063c-819b-43a2-9c97-279313853839"
+                            "uuid": "bdd898df-98ab-45ff-8a58-c6e927086b6a"
                         }
                     ],
                     "severity": "error",
@@ -594,52 +654,7 @@
                                 "x": 242.38,
                                 "y": -92.54
                             },
-                            "uuid": "150c3e60-8e1c-42b8-9a69-619361e62638"
-                        }
-                    ],
-                    "severity": "error",
-                    "type": "label_dangling"
-                },
-                {
-                    "description": "Label not connected",
-                    "items": [
-                        {
-                            "description": "Label '+5V_USB'",
-                            "pos": {
-                                "x": 247.46,
-                                "y": 39.76
-                            },
-                            "uuid": "bea8253f-e99b-4b5c-9776-fc23bf85cf8e"
-                        }
-                    ],
-                    "severity": "error",
-                    "type": "label_dangling"
-                },
-                {
-                    "description": "Label not connected",
-                    "items": [
-                        {
-                            "description": "Label 'COIL_LO4'",
-                            "pos": {
-                                "x": 250.0,
-                                "y": -52.46
-                            },
-                            "uuid": "0cf96139-da9d-490b-988e-2fa7cfd61c89"
-                        }
-                    ],
-                    "severity": "error",
-                    "type": "label_dangling"
-                },
-                {
-                    "description": "Label not connected",
-                    "items": [
-                        {
-                            "description": "Label 'DRV4'",
-                            "pos": {
-                                "x": 259.92,
-                                "y": -20.0
-                            },
-                            "uuid": "45e16d3a-e271-4704-b749-6aa0b8549eb7"
+                            "uuid": "2d883b06-497f-414d-a48b-f83dca1eba6b"
                         }
                     ],
                     "severity": "error",
@@ -654,7 +669,7 @@
                                 "x": 260.0,
                                 "y": -118.81
                             },
-                            "uuid": "b71cd8d6-eecd-4b2d-8ce1-858ae029d4c8"
+                            "uuid": "723e1086-32ff-4a4f-a5b9-43b1c74244b4"
                         }
                     ],
                     "severity": "error",
@@ -664,27 +679,12 @@
                     "description": "Label not connected",
                     "items": [
                         {
-                            "description": "Label 'UART0_RXD'",
+                            "description": "Label 'DTR'",
                             "pos": {
                                 "x": 260.16,
-                                "y": 44.84
+                                "y": 62.62
                             },
-                            "uuid": "539aaf71-b1e2-4cbb-9825-3560bf257d35"
-                        }
-                    ],
-                    "severity": "error",
-                    "type": "label_dangling"
-                },
-                {
-                    "description": "Label not connected",
-                    "items": [
-                        {
-                            "description": "Label 'UART0_TXD'",
-                            "pos": {
-                                "x": 260.16,
-                                "y": 47.38
-                            },
-                            "uuid": "a5e3c9b0-6fa0-4ce6-ab37-d2109fcabdd3"
+                            "uuid": "3dc27a44-47cb-4d15-97f5-dfce0d9aa826"
                         }
                     ],
                     "severity": "error",
@@ -699,7 +699,22 @@
                                 "x": 260.16,
                                 "y": 65.16
                             },
-                            "uuid": "748ce5b2-1a44-46f5-b59e-6aca382f0fd7"
+                            "uuid": "ec65b53b-6242-40ee-a31c-afdfe37aec56"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "label_dangling"
+                },
+                {
+                    "description": "Label not connected",
+                    "items": [
+                        {
+                            "description": "Label 'COIL_LO4'",
+                            "pos": {
+                                "x": 261.19,
+                                "y": -55.0
+                            },
+                            "uuid": "251a5dd5-559e-4e21-84f8-141c6267b217"
                         }
                     ],
                     "severity": "error",
@@ -714,7 +729,22 @@
                                 "x": 264.76,
                                 "y": 69.52
                             },
-                            "uuid": "8021ff95-ad2f-415f-aaaa-79eb2e17ada9"
+                            "uuid": "2f25d488-9e45-419d-add5-f8d19054e271"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "label_dangling"
+                },
+                {
+                    "description": "Label not connected",
+                    "items": [
+                        {
+                            "description": "Label 'DRV4'",
+                            "pos": {
+                                "x": 265.0,
+                                "y": -38.81
+                            },
+                            "uuid": "f4ee0399-8cb3-4f96-aad1-f4a889d40c89"
                         }
                     ],
                     "severity": "error",
@@ -729,7 +759,7 @@
                                 "x": 266.19,
                                 "y": -115.0
                             },
-                            "uuid": "f6951793-9839-4ad0-8f34-c074ce4e3e2f"
+                            "uuid": "11377bd1-4c35-4f59-a3ad-0c7730c51db6"
                         }
                     ],
                     "severity": "error",
@@ -744,7 +774,7 @@
                                 "x": 280.0,
                                 "y": 64.44
                             },
-                            "uuid": "d2004c6d-5243-43c3-a9f4-7ab012d2fe74"
+                            "uuid": "e7145eca-bc67-4239-b152-343665cfd319"
                         }
                     ],
                     "severity": "error",
@@ -759,7 +789,22 @@
                                 "x": 295.24,
                                 "y": 69.52
                             },
-                            "uuid": "a94d4d84-a86a-44f3-a070-c28a322bc21b"
+                            "uuid": "efaeb5a0-633c-4bcb-9756-d52dfd8be7f9"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "label_dangling"
+                },
+                {
+                    "description": "Label not connected",
+                    "items": [
+                        {
+                            "description": "Label 'UART0_TXD'",
+                            "pos": {
+                                "x": 295.24,
+                                "y": 72.06
+                            },
+                            "uuid": "a1fb4e31-fa32-451d-861d-291793a34648"
                         }
                     ],
                     "severity": "error",
@@ -774,7 +819,22 @@
                                 "x": 295.24,
                                 "y": 74.6
                             },
-                            "uuid": "5646a5dd-3705-4e2f-933b-b6b2d56b9b74"
+                            "uuid": "444f0b92-2cc8-4d65-ae56-6e4f52e1c579"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "label_dangling"
+                },
+                {
+                    "description": "Label not connected",
+                    "items": [
+                        {
+                            "description": "Label 'UART0_RXD'",
+                            "pos": {
+                                "x": 295.24,
+                                "y": 77.14
+                            },
+                            "uuid": "f1a35754-4729-424a-83b8-fbb5945d142b"
                         }
                     ],
                     "severity": "error",
@@ -789,7 +849,7 @@
                                 "x": 295.24,
                                 "y": 82.22
                             },
-                            "uuid": "afa53b13-2e89-42c9-aa75-2212905ebc67"
+                            "uuid": "1fa19d5b-3c3c-4804-beeb-b117c71cd34d"
                         }
                     ],
                     "severity": "error",
@@ -804,7 +864,7 @@
                                 "x": 295.24,
                                 "y": 94.92
                             },
-                            "uuid": "86706825-0e1c-46e7-8096-a592f0e5e3fc"
+                            "uuid": "a92c01cb-91d0-42b9-9d5b-18f3625899b9"
                         }
                     ],
                     "severity": "error",
@@ -819,7 +879,7 @@
                                 "x": 295.24,
                                 "y": 97.46
                             },
-                            "uuid": "303644be-7ec5-49d6-aadc-538d2f9cc038"
+                            "uuid": "545c2e18-4592-470b-a2b7-a3ecf0ec930a"
                         }
                     ],
                     "severity": "error",
@@ -834,7 +894,7 @@
                                 "x": 295.24,
                                 "y": 100.0
                             },
-                            "uuid": "f8b893ae-db1d-4c5b-948d-b147e5f95f0c"
+                            "uuid": "59d3999c-7a71-4f47-8cc0-59a4855f2197"
                         }
                     ],
                     "severity": "error",
@@ -849,7 +909,7 @@
                                 "x": 295.24,
                                 "y": 102.54
                             },
-                            "uuid": "38cd8b18-00a5-42e0-8cfe-1d464d81a26d"
+                            "uuid": "eba9669b-ff40-40ee-a210-a0aaa2822aa4"
                         }
                     ],
                     "severity": "error",
@@ -864,7 +924,7 @@
                                 "x": 295.24,
                                 "y": 112.7
                             },
-                            "uuid": "f59575ea-14ca-4876-a6d8-fad9f60c6355"
+                            "uuid": "d6341371-0d68-4cf0-b010-97061049564d"
                         }
                     ],
                     "severity": "error",
@@ -879,7 +939,7 @@
                                 "x": 295.24,
                                 "y": 115.24
                             },
-                            "uuid": "49fdd375-7606-4851-8701-c975521f423a"
+                            "uuid": "3f94095e-0adc-4551-82f7-b8bb2ad800ba"
                         }
                     ],
                     "severity": "error",
@@ -894,7 +954,7 @@
                                 "x": 295.24,
                                 "y": 117.78
                             },
-                            "uuid": "a0000577-bf71-414e-8629-f790ec799ee3"
+                            "uuid": "07176913-66d2-4cda-9938-dfcab24e26b4"
                         }
                     ],
                     "severity": "error",
@@ -909,22 +969,7 @@
                                 "x": 295.24,
                                 "y": 122.86
                             },
-                            "uuid": "820a9c46-f33d-48b8-8b81-6e76e56b5df8"
-                        }
-                    ],
-                    "severity": "error",
-                    "type": "label_dangling"
-                },
-                {
-                    "description": "Label not connected",
-                    "items": [
-                        {
-                            "description": "Label 'DTR'",
-                            "pos": {
-                                "x": 314.92,
-                                "y": 50.0
-                            },
-                            "uuid": "28875cfa-70da-4478-99fe-7b11bab90640"
+                            "uuid": "84704da0-457c-47ec-b50c-56b535fc83c5"
                         }
                     ],
                     "severity": "error",
@@ -939,15 +984,15 @@
                                 "x": 150.0,
                                 "y": 158.81
                             },
-                            "uuid": "ed773e43-1486-4be2-aab8-61812d2dfc1c"
+                            "uuid": "0808a3e8-290a-4d9b-bf21-ab6cbfcbc63f"
                         },
                         {
                             "description": "Label '+5V'",
                             "pos": {
-                                "x": 60.0,
-                                "y": 103.81
+                                "x": 80.0,
+                                "y": 91.19
                             },
-                            "uuid": "50e3d9b4-4112-42e9-809a-fa1c65e2b7ba"
+                            "uuid": "12e98a79-bee7-4797-997b-5d8d62c0f158"
                         }
                     ],
                     "severity": "warning",
