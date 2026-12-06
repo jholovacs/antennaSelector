@@ -1,0 +1,28 @@
+# Secrets / local firmware config
+firmware/secrets.yaml
+firmware/.esphome/
+
+# Python
+scripts/__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# KiCad local / backups
+*.kicad_prl
+*-backups/
+*-bak
+*.bak
+\#auto_saved_files\#
+fp-info-cache
+*.lck
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Freerouting noise (keep .dsn/.ses if regenerating)
+production/en/
+*.log

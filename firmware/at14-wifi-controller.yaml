@@ -1,0 +1,257 @@
+# ESPHome firmware for AT-14 Wi-Fi Antenna Switch Controller (KJ5SKJ)
+# Matches PCB GPIO map in hardware/at14-wifi-controller/
+#
+# Flash (USB-C / CH340):
+#   esphome run at14-wifi-controller.yaml
+#
+# OTA after first flash (set wifi + api password below):
+#   esphome run at14-wifi-controller.yaml --device at14-wifi-controller.local
+
+esphome:
+  name: at14-wifi-controller
+  friendly_name: AT-14 Antenna Switch
+  comment: "KJ5SKJ AT-14 4-way coax switch controller"
+  on_boot:
+    priority: 600
+    then:
+      # Safe default: all relays off until Home Assistant / API sets one
+      - switch.turn_off: sw_ant1
+      - switch.turn_off: sw_ant2
+      - switch.turn_off: sw_ant3
+      - switch.turn_off: sw_ant4
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+logger:
+  level: INFO
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "AT14-Fallback"
+    password: !secret fallback_password
+
+captive_portal:
+
+web_server:
+  port: 80
+
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+  scan: true
+  id: bus_a
+
+sensor:
+  - platform: ina219
+    address: 0x40
+    shunt_resistance: 0.1 ohm
+    current:
+      name: "AT14 Relay Bus Current"
+      id: bus_current
+      accuracy_decimals: 3
+      filters:
+        - sliding_window_moving_average:
+            window_size: 5
+            send_every: 5
+    power:
+      name: "AT14 Relay Bus Power"
+      id: bus_power
+    bus_voltage:
+      name: "AT14 Relay Bus Voltage"
+      id: bus_voltage
+    max_voltage: 16.0V
+    max_current: 1.0A
+    update_interval: 1s
+
+  - platform: template
+    name: "AT14 Coil Health"
+    id: coil_health
+    unit_of_measurement: "mA"
+    accuracy_decimals: 1
+    update_interval: 1s
+    lambda: |-
+      if (!id(bus_current).has_state()) return {};
+      return id(bus_current).state * 1000.0;
+    # Typical: ~33 mA per energized 360 ohm coil at 12 V
+    # Open/control fault < 20 mA when a channel is selected
+    # Short > 50 mA for a single coil selection
+
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO16
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    name: "AT14 FB 10m"
+    id: fb_10m
+    filters:
+      - delayed_on: 20ms
+      - delayed_off: 20ms
+
+  - platform: gpio
+    pin:
+      number: GPIO17
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    name: "AT14 FB 20m"
+    id: fb_20m
+    filters:
+      - delayed_on: 20ms
+      - delayed_off: 20ms
+
+  - platform: gpio
+    pin:
+      number: GPIO18
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    name: "AT14 FB VU Vert"
+    id: fb_vu_vert
+    filters:
+      - delayed_on: 20ms
+      - delayed_off: 20ms
+
+  - platform: gpio
+    pin:
+      number: GPIO19
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    name: "AT14 FB VU Horiz"
+    id: fb_vu_horiz
+    filters:
+      - delayed_on: 20ms
+      - delayed_off: 20ms
+
+# Exclusive antenna select: turning one on turns the others off (AT-14 one-hot)
+script:
+  - id: select_only
+    parameters:
+      which: int
+    then:
+      - if:
+          condition:
+            lambda: "return which == 1;"
+          then:
+            - switch.turn_on: sw_ant1
+            - switch.turn_off: sw_ant2
+            - switch.turn_off: sw_ant3
+            - switch.turn_off: sw_ant4
+      - if:
+          condition:
+            lambda: "return which == 2;"
+          then:
+            - switch.turn_off: sw_ant1
+            - switch.turn_on: sw_ant2
+            - switch.turn_off: sw_ant3
+            - switch.turn_off: sw_ant4
+      - if:
+          condition:
+            lambda: "return which == 3;"
+          then:
+            - switch.turn_off: sw_ant1
+            - switch.turn_off: sw_ant2
+            - switch.turn_on: sw_ant3
+            - switch.turn_off: sw_ant4
+      - if:
+          condition:
+            lambda: "return which == 4;"
+          then:
+            - switch.turn_off: sw_ant1
+            - switch.turn_off: sw_ant2
+            - switch.turn_off: sw_ant3
+            - switch.turn_on: sw_ant4
+
+switch:
+  - platform: gpio
+    pin: GPIO25
+    id: sw_ant1
+    name: "AT14 ant1 10m"
+    icon: mdi:antenna
+    restore_mode: ALWAYS_OFF
+    interlock: [sw_ant2, sw_ant3, sw_ant4]
+    interlock_wait_time: 50ms
+
+  - platform: gpio
+    pin: GPIO26
+    id: sw_ant2
+    name: "AT14 ant2 20m"
+    icon: mdi:antenna
+    restore_mode: ALWAYS_OFF
+    interlock: [sw_ant1, sw_ant3, sw_ant4]
+    interlock_wait_time: 50ms
+
+  - platform: gpio
+    pin: GPIO27
+    id: sw_ant3
+    name: "AT14 ant3 VU Vert"
+    icon: mdi:antenna
+    restore_mode: ALWAYS_OFF
+    interlock: [sw_ant1, sw_ant2, sw_ant4]
+    interlock_wait_time: 50ms
+
+  - platform: gpio
+    pin: GPIO33
+    id: sw_ant4
+    name: "AT14 ant4 VU Horiz"
+    icon: mdi:antenna
+    restore_mode: ALWAYS_OFF
+    interlock: [sw_ant1, sw_ant2, sw_ant3]
+    interlock_wait_time: 50ms
+
+button:
+  - platform: template
+    name: "Select 10m"
+    on_press:
+      - script.execute:
+          id: select_only
+          which: 1
+  - platform: template
+    name: "Select 20m"
+    on_press:
+      - script.execute:
+          id: select_only
+          which: 2
+  - platform: template
+    name: "Select VU Vert"
+    on_press:
+      - script.execute:
+          id: select_only
+          which: 3
+  - platform: template
+    name: "Select VU Horiz"
+    on_press:
+      - script.execute:
+          id: select_only
+          which: 4
+
+text_sensor:
+  - platform: template
+    name: "AT14 Selected Antenna"
+    id: selected_antenna
+    update_interval: 1s
+    lambda: |-
+      if (id(sw_ant1).state) return {"ant1 10m"};
+      if (id(sw_ant2).state) return {"ant2 20m"};
+      if (id(sw_ant3).state) return {"ant3 VU Vert"};
+      if (id(sw_ant4).state) return {"ant4 VU Horiz"};
+      return {"none"};

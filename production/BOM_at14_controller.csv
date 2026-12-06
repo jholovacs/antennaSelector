@@ -1,0 +1,40 @@
+Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package / Footprint,Type (SMD/Through-Hole)
+1,C1,1,Samsung,CL31A107MQHNNNE,Bulk input cap 100uF 25V / 100uF,1206 (Capacitor_SMD:C_1206_3216Metric),SMD
+2,"C13,C14,C15,C16",4,Samsung,CL21B103KBANNNC,RF bypass NO1 / 10nF,0805 (Capacitor_SMD:C_0805_2012Metric),SMD
+3,C2,1,Samsung,CL21B104KBCNNNC,Input HF bypass 100nF 50V X7R / 100nF,0805 (Capacitor_SMD:C_0805_2012Metric),SMD
+4,"C3,C6,C10",3,Samsung,CL21A226MQQNNNE,5V output 22uF / 22uF,0805 (Capacitor_SMD:C_0805_2012Metric),SMD
+5,"C4,C7,C12",3,Samsung,CL21A106KOQNNNE,5V buck VIN 10uF / 10uF,0805 (Capacitor_SMD:C_0805_2012Metric),SMD
+6,"C5,C8,C9,C11",4,Samsung,CL10B104KB8NNNC,BOOT bootstrap 100nF / 100nF,0603 (Capacitor_SMD:C_0603_1608Metric),SMD
+7,D1,1,Littelfuse,SMBJ15CA,Bidirectional TVS 15V SMB / SMBJ15CA,SMB (Diode_SMD:D_SMB),SMD
+8,"D2,D3,D4,D5",4,onsemi,1N4148W,Coil flyback ch1 / 1N4148W,SOD-123 (Diode_SMD:D_SOD-123),SMD
+9,"D6,D7,D8,D9",4,onsemi,S1M,Output clamp ch1 / S1M,SMA (Diode_SMD:D_SMA),SMD
+10,F1,1,Littelfuse,0217001.HXP,5x20mm 1A fast-blow fuse + PCB clips / 1A_FastBlow,5x20mm holder (Fuse:Fuseholder_Clip-5x20mm_Keystone_3512_Inline_P23.62x7.27mm_D1.02x1.57mm_Horizontal),Through-Hole
+11,"ISO1,ISO2,ISO3,ISO4",4,Sharp / Everlight,EL817,Voltage feedback isolator 10m / PC817,SOP-4 (Package_SO:SOP-4_4.4x2.6mm_P1.27mm),SMD
+12,J1,1,MaiXu,MX126-5.0-02P,2-pin screw terminal 12V input / Screw_Terminal_01x02,5.00mm 1x02 (TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm),Through-Hole
+13,J2,1,Phoenix Contact,1757271,"5-pin pluggable header to AT-14: GND, ant1..ant4 (MSTBA 2,5/5-G-5,08) / Screw_Terminal_01x05","MSTBA 2,5/5-G-5,08 (Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_5-G-5,08_1x05_P5.08mm_Horizontal)",Through-Hole
+14,J3,1,GCT,USB4105-GF-A,USB-C programming / UART / USB_C_Receptacle_USB2.0_16P,USB-C 16P (Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal),SMD
+15,"K1,K2,K3,K4",4,Songle / Sanyou,SRD-05VDC-SL-C,5V SPDT relay ch1 (ant1 10m) / SRD-05VDC-SL-C,SRD Form C (Relay_THT:Relay_SPDT_SANYOU_SRD_Series_Form_C),Through-Hole
+16,L1,1,Bourns,SRN6045TA-4R7M,Buck inductor 4.7uH >=3A / 4.7uH,6x6mm (Inductor_SMD:L_Changjiang_FNR6040S),SMD
+17,L2,1,Bourns,SRN6045TA-2R2M,Buck inductor 2.2uH >=2A / 2.2uH,6x6mm (Inductor_SMD:L_Changjiang_FNR6040S),SMD
+18,"LED1,LED2,LED3,LED4",4,Kingbright,KP-2012CGCK,Status LED ant1 10m / GREEN,0805 (LED_SMD:LED_0805_2012Metric),SMD
+19,Q1,1,Alpha & Omega,AO3401A,P-MOSFET reverse-polarity protection / AO3401A,SOT-23 (Package_TO_SOT_SMD:SOT-23),SMD
+20,"Q2,Q3,Q4,Q5,Q6,Q7",6,onsemi,2N7002LT1G,EN auto-reset via RTS / 2N7002,SOT-23 (Package_TO_SOT_SMD:SOT-23),SMD
+21,R1,1,Yageo,RC0603FR-07100KL,5V FB top 100k / 100k,0603 (Resistor_SMD:R_0603_1608Metric),SMD
+22,"R10,R11,R12,R13",4,Yageo,RC0603FR-071KL,Opto LED limiter IN1 / 1k,0603 (Resistor_SMD:R_0603_1608Metric),SMD
+23,R100,1,Vishay,WSL2512R1000FEA,Shunt 0.1ohm 1% 1W 2512 / 0.1,2512 (Resistor_SMD:R_2512_6332Metric),SMD
+24,"R18,R19,R20,R21",4,Yageo,RC0805FR-072K2L,FB LED limiter 12V ch1 / 2.2k,0805 (Resistor_SMD:R_0805_2012Metric),SMD
+25,R2,1,Yageo,RC0603FR-0724K9L,5V FB bottom 24.9k (~5.0V) / 24.9k,0603 (Resistor_SMD:R_0603_1608Metric),SMD
+26,"R26,R27,R28,R29",4,Yageo,RC0603FR-072K2L,Status LED limiter ch1 / 2.2k,0603 (Resistor_SMD:R_0603_1608Metric),SMD
+27,R3,1,Yageo,RC0603JR-070RL,FB sense to +3V3 (fixed 3.3V) / 0R,0603 (Resistor_SMD:R_0603_1608Metric),SMD
+28,"R4,R5",2,Yageo,RC0603FR-074K7L,I2C SDA pull-up / 4.7k,0603 (Resistor_SMD:R_0603_1608Metric),SMD
+29,"R6,R7",2,Yageo,RC0603FR-075K1L,USB-C CC1 pulldown / 5.1k,0603 (Resistor_SMD:R_0603_1608Metric),SMD
+30,"R8,R9,R14,R15,R16,R17,R22,R23,R24,R25",10,Yageo,RC0603FR-0710KL,EN pull-up / 10k,0603 (Resistor_SMD:R_0603_1608Metric),SMD
+31,SW1,1,Omron,B3S-1000,BOOT button (GPIO0 to GND) / BOOT,6x6mm (Button_Switch_SMD:SW_SPST_B3S-1000),SMD
+32,SW2,1,Omron,B3S-1000,EN/RESET button / EN,6x6mm (Button_Switch_SMD:SW_SPST_B3S-1000),SMD
+33,U1,1,Texas Instruments,INA219AIDCNR,High-side current/bus monitor I2C 0x40 / INA219AIDCNR,SOT-23-8 (Package_TO_SOT_SMD:SOT-23-8),SMD
+34,U2,1,Texas Instruments,TPS54302DDCR,5V sync buck 3A / TPS54302,SOT-23-6 (Package_TO_SOT_SMD:SOT-23-6),SMD
+35,U3,1,Diodes Inc.,AP63203WU-7,3.3V sync buck 2A / AP63203WU,TSOT-23-6 (Package_TO_SOT_SMD:TSOT-23-6),SMD
+36,U4,1,Espressif,ESP32-WROOM-32E-N4,Wi-Fi/BT MCU module / ESP32-WROOM-32E,WROOM-32E (RF_Module:ESP32-WROOM-32E),SMD
+37,U5,1,Advanced Monolithic,AMS1117-3.3,ESP32 3.3V LDO from +5V (isolated from +3V3 buck) / AMS1117-3.3,SOT-223 (Package_TO_SOT_SMD:SOT-223-3_TabPin2),SMD
+38,U6,1,WCH,CH340C,USB-UART bridge (internal osc) / CH340C,SOIC-16 (Package_SO:SOIC-16_3.9x9.9mm_P1.27mm),SMD
+39,"U7,U8,U9,U10",4,Sharp / Everlight,PC817X3NSZ0F,Drive isolator ch1 / PC817,SOP-4 (Package_SO:SOP-4_4.4x2.6mm_P1.27mm),SMD
