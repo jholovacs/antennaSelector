@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-06T15:03:25",
+    "date": "2026-12-10T09:41:36",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -128,52 +128,6 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Zone [GND] on GND, priority 0",
-                    "pos": {
-                        "x": 1.0,
-                        "y": 1.0
-                    },
-                    "uuid": "b9117600-8319-4d99-9417-e910e41b8aa1"
-                },
-                {
-                    "description": "Zone [GND] on F.Cu, priority 0",
-                    "pos": {
-                        "x": 1.0,
-                        "y": 1.0
-                    },
-                    "uuid": "9bbb3ebe-ee55-444e-8746-9ded1d40cd48"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Zone [GND] on GND, priority 0",
-                    "pos": {
-                        "x": 1.0,
-                        "y": 1.0
-                    },
-                    "uuid": "b9117600-8319-4d99-9417-e910e41b8aa1"
-                },
-                {
-                    "description": "Zone [GND] on F.Cu, priority 0",
-                    "pos": {
-                        "x": 1.0,
-                        "y": 1.0
-                    },
-                    "uuid": "9bbb3ebe-ee55-444e-8746-9ded1d40cd48"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
                     "description": "Zone [GND] on F.Cu, priority 0",
                     "pos": {
                         "x": 1.0,
@@ -197,12 +151,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Zone [GND] on GND, priority 0",
+                    "description": "Zone [GND] on F.Cu, priority 0",
                     "pos": {
                         "x": 1.0,
                         "y": 1.0
                     },
-                    "uuid": "b9117600-8319-4d99-9417-e910e41b8aa1"
+                    "uuid": "9bbb3ebe-ee55-444e-8746-9ded1d40cd48"
                 },
                 {
                     "description": "Zone [GND] on F.Cu, priority 0",
@@ -381,20 +335,66 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad B4 [+5V_USB] of J3 on F.Cu",
+                    "description": "Zone [GND] on GND, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "b9117600-8319-4d99-9417-e910e41b8aa1"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "9bbb3ebe-ee55-444e-8746-9ded1d40cd48"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "9bbb3ebe-ee55-444e-8746-9ded1d40cd48"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "9bbb3ebe-ee55-444e-8746-9ded1d40cd48"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad A9 [+5V_USB] of J3 on F.Cu",
                     "pos": {
                         "x": 92.6,
                         "y": 89.68
                     },
-                    "uuid": "d6202ceb-92b6-484c-84a3-6ace08a842a6"
+                    "uuid": "8e7f9d61-167e-4c8a-a82e-e22c8c3dc38e"
                 },
                 {
-                    "description": "Pad B9 [+5V_USB] of J3 on F.Cu",
+                    "description": "Pad A4 [+5V_USB] of J3 on F.Cu",
                     "pos": {
                         "x": 97.4,
                         "y": 89.68
                     },
-                    "uuid": "4b664dc3-aed2-499e-9d20-3e059e0c3910"
+                    "uuid": "b0b3a8ec-af78-4ca7-9e02-a060374684d9"
                 }
             ],
             "severity": "error",
@@ -656,98 +656,6 @@
             "type": "clearance"
         },
         {
-            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
-            "items": [
-                {
-                    "description": "Pad 3 [GPIO21] of U1 on F.Cu",
-                    "pos": {
-                        "x": 38.8625,
-                        "y": 70.325
-                    },
-                    "uuid": "2ca9ab88-6e9e-4fa8-acc8-5c203dc1117b"
-                },
-                {
-                    "description": "Pad 4 [GPIO22] of U1 on F.Cu",
-                    "pos": {
-                        "x": 38.8625,
-                        "y": 70.975
-                    },
-                    "uuid": "de8eb735-ae31-45cb-bb80-f269502837de"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
-            "description": "Clearance violation ( clearance 0.2500 mm; actual 0.1500 mm)",
-            "items": [
-                {
-                    "description": "Pad 6 [+12V_FUSED] of U1 on F.Cu",
-                    "pos": {
-                        "x": 41.1375,
-                        "y": 70.325
-                    },
-                    "uuid": "22100b9d-cd7a-47f3-bf2e-29e5c082fde4"
-                },
-                {
-                    "description": "Pad 5 [+12V_RELAY_BUS] of U1 on F.Cu",
-                    "pos": {
-                        "x": 41.1375,
-                        "y": 70.975
-                    },
-                    "uuid": "456b8397-e735-4795-9e40-e2188d4731a9"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
-            "description": "Clearance violation ( clearance 0.2500 mm; actual 0.1500 mm)",
-            "items": [
-                {
-                    "description": "Pad 6 [+12V_FUSED] of U1 on F.Cu",
-                    "pos": {
-                        "x": 41.1375,
-                        "y": 70.325
-                    },
-                    "uuid": "22100b9d-cd7a-47f3-bf2e-29e5c082fde4"
-                },
-                {
-                    "description": "Pad 7 [GND] of U1 on F.Cu",
-                    "pos": {
-                        "x": 41.1375,
-                        "y": 69.675
-                    },
-                    "uuid": "6b0e54c4-91b7-424a-a863-d11129799781"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
-            "description": "Clearance violation ( clearance 0.2500 mm; actual 0.1500 mm)",
-            "items": [
-                {
-                    "description": "Pad 7 [GND] of U1 on F.Cu",
-                    "pos": {
-                        "x": 41.1375,
-                        "y": 69.675
-                    },
-                    "uuid": "6b0e54c4-91b7-424a-a863-d11129799781"
-                },
-                {
-                    "description": "Pad 8 [+3V3] of U1 on F.Cu",
-                    "pos": {
-                        "x": 41.1375,
-                        "y": 69.025
-                    },
-                    "uuid": "82c8de50-4799-40ce-9d50-204b8875a45c"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
             "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)",
             "items": [
                 {
@@ -792,6 +700,29 @@
             ],
             "severity": "error",
             "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 3 [GPIO21] of U1 on F.Cu",
+                    "pos": {
+                        "x": 38.8625,
+                        "y": 70.325
+                    },
+                    "uuid": "2ca9ab88-6e9e-4fa8-acc8-5c203dc1117b"
+                },
+                {
+                    "description": "Pad 4 [GPIO22] of U1 on F.Cu",
+                    "pos": {
+                        "x": 38.8625,
+                        "y": 70.975
+                    },
+                    "uuid": "de8eb735-ae31-45cb-bb80-f269502837de"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
         },
         {
             "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)",
@@ -903,6 +834,75 @@
                         "y": 89.68
                     },
                     "uuid": "bead799e-8afe-4373-a96e-300cc9de5f42"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2500 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 6 [+12V_FUSED] of U1 on F.Cu",
+                    "pos": {
+                        "x": 41.1375,
+                        "y": 70.325
+                    },
+                    "uuid": "22100b9d-cd7a-47f3-bf2e-29e5c082fde4"
+                },
+                {
+                    "description": "Pad 5 [+12V_RELAY_BUS] of U1 on F.Cu",
+                    "pos": {
+                        "x": 41.1375,
+                        "y": 70.975
+                    },
+                    "uuid": "456b8397-e735-4795-9e40-e2188d4731a9"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2500 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 6 [+12V_FUSED] of U1 on F.Cu",
+                    "pos": {
+                        "x": 41.1375,
+                        "y": 70.325
+                    },
+                    "uuid": "22100b9d-cd7a-47f3-bf2e-29e5c082fde4"
+                },
+                {
+                    "description": "Pad 7 [GND] of U1 on F.Cu",
+                    "pos": {
+                        "x": 41.1375,
+                        "y": 69.675
+                    },
+                    "uuid": "6b0e54c4-91b7-424a-a863-d11129799781"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2500 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 7 [GND] of U1 on F.Cu",
+                    "pos": {
+                        "x": 41.1375,
+                        "y": 69.675
+                    },
+                    "uuid": "6b0e54c4-91b7-424a-a863-d11129799781"
+                },
+                {
+                    "description": "Pad 8 [+3V3] of U1 on F.Cu",
+                    "pos": {
+                        "x": 41.1375,
+                        "y": 69.025
+                    },
+                    "uuid": "82c8de50-4799-40ce-9d50-204b8875a45c"
                 }
             ],
             "severity": "error",

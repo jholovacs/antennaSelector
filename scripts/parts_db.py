@@ -85,7 +85,7 @@ def build_parts() -> list[Part]:
     parts.append(Part(
         "J1", "Screw_Terminal_01x02", "Connector", "Screw_Terminal_01x02",
         "TerminalBlock", "TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm",
-        "MaiXu", "MX126-5.0-02P", "2-pin screw terminal 12V input", "5.00mm 1x02",
+        "MaiXu", "MX126-5.0-02P-GN01-Cu-S-A", "2-pin screw terminal 12V input", "5.00mm 1x02",
         "Through-Hole", x=8.0, y=70.0, rot=0,
         pads={"1": "+12V_IN", "2": "GND"},
         sch_x=30, sch_y=140,
@@ -118,9 +118,9 @@ def build_parts() -> list[Part]:
     parts[-1].pads = {"1": "GND", "2": "+12V_FUSED", "3": "+12V_PROT"}
 
     parts.append(Part(
-        "C1", "100uF", "Device", "C",
+        "C1", "47uF", "Device", "C",
         "Capacitor_SMD", "C_1206_3216Metric",
-        "Samsung", "CL31A107MQHNNNE", "Bulk input cap 100uF 25V", "1206",
+        "TDK", "C3216X5R1E476M160AC", "Bulk input cap 47uF 25V X5R", "1206",
         "SMD", x=55.0, y=72.0, rot=0,
         pads={"1": "+12V_PROT", "2": "GND"},
         sch_x=115, sch_y=130,
@@ -155,7 +155,7 @@ def build_parts() -> list[Part]:
     parts.append(Part(
         "C3", "22uF", "Device", "C",
         "Capacitor_SMD", "C_0805_2012Metric",
-        "Samsung", "CL21A226MQQNNNE", "5V output 22uF", "0805",
+        "Samsung", "CL21A226MQQNNNE", "5V output 22uF 6.3V X5R", "0805",
         "SMD", x=34.0, y=55.0, rot=0,
         pads={"1": "+5V", "2": "GND"},
         sch_x=80, sch_y=95,
@@ -163,7 +163,7 @@ def build_parts() -> list[Part]:
     parts.append(Part(
         "C4", "10uF", "Device", "C",
         "Capacitor_SMD", "C_0805_2012Metric",
-        "Samsung", "CL21A106KOQNNNE", "5V buck VIN 10uF", "0805",
+        "Samsung", "CL21A106KAYNNNE", "5V buck VIN 10uF 25V X5R", "0805",
         "SMD", x=14.0, y=55.0, rot=0,
         pads={"1": "+12V_PROT", "2": "GND"},
         sch_x=25, sch_y=85,
@@ -206,7 +206,7 @@ def build_parts() -> list[Part]:
     parts.append(Part(
         "L2", "2.2uH", "Device", "L",
         "Inductor_SMD", "L_Changjiang_FNR6040S",
-        "Bourns", "SRN6045TA-2R2M", "Buck inductor 2.2uH >=2A", "6x6mm",
+        "TDK", "VLS6045EX-2R2N", "Buck inductor 2.2uH >=2A (SRN6045 footprint)", "6x6mm",
         "SMD", x=28.0, y=38.0, rot=0,
         pads={"1": "SW3", "2": "+3V3"},
         sch_x=60, sch_y=60,
@@ -214,7 +214,7 @@ def build_parts() -> list[Part]:
     parts.append(Part(
         "C6", "22uF", "Device", "C",
         "Capacitor_SMD", "C_0805_2012Metric",
-        "Samsung", "CL21A226MQQNNNE", "3V3 output 22uF", "0805",
+        "Samsung", "CL21A226MQQNNNE", "3V3 output 22uF 6.3V X5R", "0805",
         "SMD", x=34.0, y=41.0, rot=0,
         pads={"1": "+3V3", "2": "GND"},
         sch_x=80, sch_y=55,
@@ -222,7 +222,7 @@ def build_parts() -> list[Part]:
     parts.append(Part(
         "C7", "10uF", "Device", "C",
         "Capacitor_SMD", "C_0805_2012Metric",
-        "Samsung", "CL21A106KOQNNNE", "3V3 buck VIN 10uF", "0805",
+        "Samsung", "CL21A106KAYNNNE", "3V3 buck VIN 10uF 25V X5R", "0805",
         "SMD", x=14.0, y=41.0, rot=0,
         pads={"1": "+12V_PROT", "2": "GND"},
         sch_x=25, sch_y=45,
@@ -315,7 +315,7 @@ def build_parts() -> list[Part]:
     parts.append(Part(
         "C10", "22uF", "Device", "C",
         "Capacitor_SMD", "C_0805_2012Metric",
-        "Samsung", "CL21A226MQQNNNE", "ESP LDO output", "0805",
+        "Samsung", "CL21A226MQQNNNE", "ESP LDO output 22uF 6.3V X5R", "0805",
         "SMD", x=68.0, y=65.0, rot=0,
         pads={"1": "+3V3_ESP", "2": "GND"},
         sch_x=240, sch_y=135,
@@ -331,7 +331,7 @@ def build_parts() -> list[Part]:
     parts.append(Part(
         "C12", "10uF", "Device", "C",
         "Capacitor_SMD", "C_0805_2012Metric",
-        "Samsung", "CL21A106KOQNNNE", "ESP LDO input", "0805",
+        "Samsung", "CL21A106KAYNNNE", "ESP LDO input 10uF 25V X5R", "0805",
         "SMD", x=58.0, y=65.0, rot=0,
         pads={"1": "+5V", "2": "GND"},
         sch_x=205, sch_y=135,
@@ -448,7 +448,7 @@ def build_parts() -> list[Part]:
         parts.append(Part(
             f"U{6+n}", f"PC817", "Isolator", "PC817",  # U7-U10
             "Package_SO", "SOP-4_4.4x2.6mm_P1.27mm",
-            "Sharp / Everlight", "PC817X3NSZ0F", f"Drive isolator ch{n}", "SOP-4",
+            "Everlight", "EL3H7(C)(TA)-G", f"Drive isolator ch{n}", "SOP-4",
             "SMD", x=x, y=28.0, rot=0,
             # 1=Anode 2=Cathode 3=Emitter 4=Collector
             pads={"1": gpio_in, "2": "GND", "3": drv, "4": "+5V"},
@@ -505,7 +505,7 @@ def build_parts() -> list[Part]:
         parts.append(Part(
             f"ISO{n}", "PC817", "Isolator", "PC817",
             "Package_SO", "SOP-4_4.4x2.6mm_P1.27mm",
-            "Sharp / Everlight", "EL817", f"Voltage feedback isolator {ch['name']}", "SOP-4",
+            "Everlight", "EL3H7(C)(TA)-G", f"Voltage feedback isolator {ch['name']}", "SOP-4",
             "SMD", x=x, y=8.0, rot=0,
             # 1=A 2=K 3=E 4=C ; C open-drain to GPIO (active-LOW when 12V present)
             pads={"1": f"FB_LED{n}", "2": "GND", "3": "GND", "4": gpio_fb},
