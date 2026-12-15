@@ -8,7 +8,7 @@ Callsign context: **KJ5SKJ**.
 
 | Item | Spec |
 |------|------|
-| Size | **130 × 90 mm** (room for 4× SRD @ 22 mm pitch + ESP32 antenna keep-out + pluggable J2) |
+| Size | **130 × 90 mm** (room for 4× SRD @ 22 mm pitch + ESP32 antenna keep-out + screw J2) |
 | Stackup | 4-layer: F.Cu / In1.Cu (GND) / In2.Cu (+12V_PWR) / B.Cu |
 | Thickness | 1.6 mm FR-4, 1 oz Cu |
 | Finish | ENIG (or HASL lead-free) |
@@ -16,11 +16,11 @@ Callsign context: **KJ5SKJ**.
 | Power | 12 V in → TPS54302 (5 V) + AP63203 (3.3 V) + AMS1117-3.3 (ESP rail) |
 | Sense | INA219AIDCNR + 0.1 Ω / 2512 shunt on relay bus |
 | Outputs | 4× SRD-05VDC-SL-C high-side 12 V to AT-14 coils |
-| AT-14 cable | **J2** Phoenix **MSTBA 2,5/5-G-5,08** pluggable header + mating screw plug |
+| AT-14 cable | **J2** Phoenix **MKDS 1,5/5-5,08** screw terminal (wires clamp directly) |
 
 ### J2 → AT-14 (5-wire)
 
-Pluggable 5.08 mm Phoenix header on the bottom edge. Field side uses screw plug **MSTB 2,5/5-ST-5,08** (`1757048`, see `production/ACCESSORIES_at14.csv`) — strip, screw-clamp, plug in.
+5.08 mm Phoenix **MKDS** screw terminal on the antenna edge (`1715750`). Strip the wire and clamp under the screw — no mating plug.
 
 | Pin | Net | AT-14 function |
 |-----|-----|----------------|
@@ -61,12 +61,23 @@ esphome run at14-wifi-controller.yaml  # USB-C first flash via CH340
 esphome run at14-wifi-controller.yaml --device at14-wifi-controller.local
 ```
 
+## Verify before fab (required)
+
+Intent + usability tests (screw terminal vs pluggable, wire/USB access, drive chains, firmware GPIOs):
+
+```bash
+"/c/Program Files/KiCad/10.0/bin/python.exe" scripts/verify_intent.py
+"/c/Program Files/KiCad/10.0/bin/python.exe" scripts/sanity_check.py
+```
+
+`verify_intent.py` must PASS before treating gerbers as orderable. It fails the MSTBA-as-J2 mistake and inland-facing connectors on purpose.
+
 ## Regenerate PCB / production
 
 Requires KiCad 8+ (`kicad-cli` + KiCad `python.exe` with `pcbnew`). Freerouting optional.
 
 ```bash
-cd hardware/at14-wifi-controller/scripts
+cd scripts
 "/c/Program Files/KiCad/10.0/bin/python.exe" generate_pcb.py
 "/c/Program Files/KiCad/10.0/bin/python.exe" run_freerouting.py
 "/c/Program Files/KiCad/10.0/bin/python.exe" generate_production.py
@@ -77,7 +88,7 @@ cd hardware/at14-wifi-controller/scripts
 | File | Purpose |
 |------|---------|
 | `BOM_at14_controller.csv` | PCBWay BOM columns |
-| `ACCESSORIES_at14.csv` | Loose mating plug for J2 (order with kit) |
+| `ACCESSORIES_at14.csv` | Field accessories (empty — J2 is screw terminal) |
 | `CPL_at14_controller.csv` | Centroid / PnP |
 | `gerbers.zip` | Gerbers + Excellon drill |
 | `drc_report.json` / `erc_report.json` | Validation |

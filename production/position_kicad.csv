@@ -30,8 +30,8 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "ISO3","PC817","SOP-4_4.4x2.6mm_P1.27mm",66.000000,-19.500000,0.000000,top
 "ISO4","PC817","SOP-4_4.4x2.6mm_P1.27mm",88.000000,-19.500000,0.000000,top
 "J1","Screw_Terminal_01x02","TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm",10.000000,-82.000000,0.000000,top
-"J2","Screw_Terminal_01x05","PhoenixContact_MSTBA_2,5_5-G-5,08_1x05_P5.08mm_Horizontal",55.000000,-2.200000,0.000000,top
-"J3","USB_C_Receptacle_USB2.0_16P","USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",95.000000,-86.000000,180.000000,top
+"J2","Screw_Terminal_01x05","TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal",55.000000,-2.200000,0.000000,top
+"J3","USB_C_Receptacle_USB2.0_16P","USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",95.000000,-87.700000,0.000000,top
 "K1","SRD-05VDC-SL-C","Relay_SPDT_SANYOU_SRD_Series_Form_C",22.000000,-30.000000,0.000000,top
 "K2","SRD-05VDC-SL-C","Relay_SPDT_SANYOU_SRD_Series_Form_C",44.000000,-30.000000,0.000000,top
 "K3","SRD-05VDC-SL-C","Relay_SPDT_SANYOU_SRD_Series_Form_C",66.000000,-30.000000,0.000000,top

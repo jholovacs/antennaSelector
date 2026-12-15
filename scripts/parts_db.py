@@ -341,7 +341,7 @@ def build_parts() -> list[Part]:
         "J3", "USB_C_Receptacle_USB2.0_16P", "Connector", "USB_C_Receptacle_USB2.0_16P",
         "Connector_USB", "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
         "GCT", "USB4105-GF-A", "USB-C programming / UART", "USB-C 16P",
-        "SMD", x=70.0, y=74.0, rot=180,
+        "SMD", x=95.0, y=87.7, rot=0,
         pads={"A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND",
               "A4": "+5V_USB", "A9": "+5V_USB", "B4": "+5V_USB", "B9": "+5V_USB",
               "A6": "USB_DP", "A7": "USB_DN", "B6": "USB_DP", "B7": "USB_DN",
@@ -566,15 +566,16 @@ def build_parts() -> list[Part]:
     # Fix U numbering collision: CH340 is U6, drive optos were U7-U10 — OK
     # AMS1117 is U5, ESP is U4 — OK
 
-    # AT-14 output: pluggable Phoenix MSTBA header (screw plug for field 5-wire run)
-    # PCB header: MSTBA 2,5/5-G-5,08 (1757271). Mate: MSTB 2,5/5-ST-5,08 (1757048) — see ACCESSORIES.
+    # AT-14 output: screw wire-to-board terminal (strip & clamp — no mating plug)
+    # Phoenix MKDS 1,5/5-5,08 (1715750). Mouth=local +Y; rot=180 → off top edge.
     parts.append(Part(
         "J2", "Screw_Terminal_01x05", "Connector", "Screw_Terminal_01x05",
-        "Connector_Phoenix_MSTB", "PhoenixContact_MSTBA_2,5_5-G-5,08_1x05_P5.08mm_Horizontal",
-        "Phoenix Contact", "1757271",
-        "5-pin pluggable header to AT-14: GND, ant1..ant4 (MSTBA 2,5/5-G-5,08)",
-        "MSTBA 2,5/5-G-5,08",
-        "Through-Hole", x=50.0, y=2.2, rot=0,
+        "TerminalBlock_Phoenix", "TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal",
+        "Phoenix Contact", "1715750",
+        "5-pin screw terminal to AT-14: GND, ant1..ant4 (MKDS 1,5/5-5,08)",
+        "MKDS 1,5/5-5,08",
+        # rot=180: openings off top; pad1 at 75.32 so row spans 55..75.32
+        "Through-Hole", x=75.32, y=2.2, rot=180,
         pads={"1": "GND", "2": "NO1", "3": "NO2", "4": "NO3", "5": "NO4"},
         sch_x=180, sch_y=-130,
     ))
@@ -629,17 +630,8 @@ def bom_rows(parts: list[Part]) -> list[dict]:
     return rows
 
 
-# Field accessories (not PCB-mounted) — order with board kit for AT-14 cable
-AT14_OUTPUT_ACCESSORIES = [
-    {
-        "Designator": "J2-PLUG",
-        "Qty": 1,
-        "Manufacturer": "Phoenix Contact",
-        "Mfg Part #": "1757048",
-        "Description": "Mating screw plug for J2 — MSTB 2,5/5-ST-5,08 (5 wires to AT-14)",
-        "Notes": "Screw clamp 0.14–2.5 mm²; mates with PCB header 1757271",
-    },
-]
+# Field accessories (not PCB-mounted) — none required; J2 is a screw terminal
+AT14_OUTPUT_ACCESSORIES: list[dict] = []
 
 
 def accessory_rows() -> list[dict]:

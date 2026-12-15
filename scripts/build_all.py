@@ -76,13 +76,17 @@ def main() -> int:
     export_pos_from_kicad()
     erc = run_erc()
     drc = run_drc()
+    from generate_production import run_sanity_check  # noqa: E402
+
+    sanity_rc = run_sanity_check()
     print("\n=== Build complete ===")
     print(f"Project: {PRO_PATH}")
     print(f"Schematic: {SCH_PATH}")
     print(f"PCB: {PCB_PATH}")
     print(f"ERC report: {erc}")
     print(f"DRC report: {drc}")
-    return 0
+    print(f"Sanity: {'PASS' if sanity_rc == 0 else 'FAIL'}")
+    return sanity_rc
 
 
 if __name__ == "__main__":

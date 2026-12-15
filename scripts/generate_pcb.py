@@ -161,10 +161,11 @@ def generate_pcb() -> Path:
         "Q3": (90, 58), "R9": (86, 58),
         "SW1": (108, 82), "SW2": (118, 80),
         "U4": (122, 50),
-        "J2": (55.0, 2.2),
+        "J2": (75.32, 2.2),
         "H1": (3.5, 3.5), "H2": (126.5, 3.5), "H3": (3.5, 86.5), "H4": (126.5, 86.5),
     }
-    rotations = {"U4": 270.0}
+    # MKDS mouth = local +Y → rot=180 on top edge aims openings off-board
+    rotations = {"U4": 270.0, "J2": 180.0}
 
     for ch in CHANNELS:
         n = ch["n"]
@@ -217,17 +218,27 @@ def generate_pcb() -> Path:
     add_text(board, "+12V", 4, 76)
     add_text(board, "GND", 12, 76)
     add_text(board, "J1", 8, 74, 0.7)
-    j2_x0, j2_pitch = 55.0, 5.08
-    for i, lab in enumerate(["1 GND", "2 ant1", "3 ant2", "4 ant3", "5 ant4"]):
-        add_text(board, lab, j2_x0 + i * j2_pitch, 0.7, 0.55)
-    add_text(board, "J2 AT-14 OUT  (plug MSTB 2,5/5-ST)", 65.16, 14.2, 0.75)
-    add_text(board, "10m", j2_x0 + 1 * j2_pitch, 13.4, 0.55)
-    add_text(board, "20m", j2_x0 + 2 * j2_pitch, 13.4, 0.55)
-    add_text(board, "VU-V", j2_x0 + 3 * j2_pitch, 13.4, 0.55)
-    add_text(board, "VU-H", j2_x0 + 4 * j2_pitch, 13.4, 0.55)
+    # J2 rot=180: pad1 GND at 75.32, pad5 at 55 — labels inland of body
+    j2_pitch = 5.08
+    pin_x = {1: 75.32, 2: 70.24, 3: 65.16, 4: 60.08, 5: 55.00}
+    add_text(board, "1 GND", pin_x[1], 9.2, 1.0)
+    add_text(board, "2 ant1", pin_x[2], 9.2, 0.7)
+    add_text(board, "3 ant2", pin_x[3], 9.2, 0.7)
+    add_text(board, "4 ant3", pin_x[4], 9.2, 0.7)
+    add_text(board, "5 ant4", pin_x[5], 9.2, 0.7)
+    add_text(board, "GND", pin_x[1], 11.6, 1.2)
+    add_text(board, "GND", 82.0, 2.2, 1.3)  # side callout right of pin1
+    add_text(board, "J2 AT-14 OUT  (screw terminal)", 65.16, 14.2, 0.75)
+    add_text(board, "10m", pin_x[2], 13.4, 0.55)
+    add_text(board, "20m", pin_x[3], 13.4, 0.55)
+    add_text(board, "VU-V", pin_x[4], 13.4, 0.55)
+    add_text(board, "VU-H", pin_x[5], 13.4, 0.55)
     add_text(board, "BOOT", 100, 77, 0.7)
     add_text(board, "EN", 114, 77, 0.7)
-    add_text(board, "AT-14 WiFi Controller  KJ5SKJ  Rev A  130x90", 45, 88.5, 0.95)
+    # Open belt below drivers / above power+USB — not under components
+    add_text(board, "AT-14 WiFi Controller", 65, 55.5, 1.6)
+    add_text(board, "KJ5SKJ  Rev A", 65, 58.5, 1.3)
+    add_text(board, "130 x 90 mm", 65, 61.0, 1.0)
     add_text(board, "ESP ANT", 122, 48, 0.7)
     for ch in CHANNELS:
         add_text(board, ch["name"], 22 + (ch["n"] - 1) * 22, 34, 0.65)

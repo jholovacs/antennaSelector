@@ -1,0 +1,24 @@
+AT-14 sanity check: PASS
+PCB: D:\Code\antennaSelector\at14-wifi-controller.kicad_pcb
+Edge clearance required: 0.25 mm
+
+[INFO] outline: Edge.Cuts bbox (0.00,0.00)-(130.00,90.00) mm; required copper inset ≥0.25 mm
+[INFO] edge_copper: All pads inside outline with clearance
+[INFO] edge_copper: All tracks/vias inside outline with clearance
+[INFO] footprint_db: All 92 parts_db refs present on PCB
+[INFO] footprint_db: Footprints and mapped pad nets match parts_db
+[INFO] orientation: J1 at (10.0,82.0) rot=0° nearest=bottom@8.0mm fp=TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm
+[INFO] orientation: J2 at (75.3,2.2) rot=180° nearest=top@2.2mm fp=TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal
+[INFO] orientation: J3 at (95.0,87.7) rot=0° nearest=bottom@2.3mm fp=USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal
+[INFO] orientation: U4 at (122.0,50.0) rot=-90° nearest=right@8.0mm fp=ESP32-WROOM-32E
+[INFO] orientation: Edge connectors face off-board with correct footprints
+[INFO] pad_open: All multi-pad nets touch zone or sibling copper
+[INFO] silk: Reference labels are near parts and clear of their pads
+[INFO] orphan_copper: No orphan tracks/vias (all touch a pad or power pour)
+[INFO] short: No DRC shorting violations
+[INFO] drc_unconnected_pad: No pad-level DRC unconnected items
+[WARN] drc_unconnected_zone: 15 zone↔zone unconnected reports (ignored for pass/fail)
+[INFO] bom: All BOM rows have Mfg Part #
+[INFO] intent: Product-intent contracts hold
+
+Summary: 0 FAIL, 1 WARN

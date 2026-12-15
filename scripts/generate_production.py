@@ -241,6 +241,19 @@ def run_erc() -> Path:
     return report
 
 
+def run_sanity_check() -> int:
+    """Production gate — fails hard on pad opens / copper outside outline."""
+    import subprocess
+    import sys
+
+    from kicad_paths import KICAD_PYTHON, SCRIPTS_DIR
+
+    script = SCRIPTS_DIR / "sanity_check.py"
+    cmd = [str(KICAD_PYTHON), str(script)]
+    print("Running:", " ".join(cmd))
+    return subprocess.call(cmd)
+
+
 if __name__ == "__main__":
     write_bom()
     write_accessories()
@@ -250,3 +263,4 @@ if __name__ == "__main__":
         export_pos_from_kicad()
         run_drc()
         run_erc()
+        raise SystemExit(run_sanity_check())

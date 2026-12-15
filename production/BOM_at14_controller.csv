@@ -10,7 +10,7 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package / Foot
 9,"D6,D7,D8,D9",4,onsemi,S1M,Output clamp ch1 / S1M,SMA (Diode_SMD:D_SMA),SMD
 10,F1,1,Littelfuse,0217001.HXP,5x20mm 1A fast-blow fuse + PCB clips / 1A_FastBlow,5x20mm holder (Fuse:Fuseholder_Clip-5x20mm_Keystone_3512_Inline_P23.62x7.27mm_D1.02x1.57mm_Horizontal),Through-Hole
 11,J1,1,MaiXu,MX126-5.0-02P-GN01-Cu-S-A,2-pin screw terminal 12V input / Screw_Terminal_01x02,5.00mm 1x02 (TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm),Through-Hole
-12,J2,1,Phoenix Contact,1757271,"5-pin pluggable header to AT-14: GND, ant1..ant4 (MSTBA 2,5/5-G-5,08) / Screw_Terminal_01x05","MSTBA 2,5/5-G-5,08 (Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_5-G-5,08_1x05_P5.08mm_Horizontal)",Through-Hole
+12,J2,1,Phoenix Contact,1715750,"5-pin screw terminal to AT-14: GND, ant1..ant4 (MKDS 1,5/5-5,08) / Screw_Terminal_01x05","MKDS 1,5/5-5,08 (TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal)",Through-Hole
 13,J3,1,GCT,USB4105-GF-A,USB-C programming / UART / USB_C_Receptacle_USB2.0_16P,USB-C 16P (Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal),SMD
 14,"K1,K2,K3,K4",4,Songle / Sanyou,SRD-05VDC-SL-C,5V SPDT relay ch1 (ant1 10m) / SRD-05VDC-SL-C,SRD Form C (Relay_THT:Relay_SPDT_SANYOU_SRD_Series_Form_C),Through-Hole
 15,L1,1,Bourns,SRN6045TA-4R7M,Buck inductor 4.7uH >=3A / 4.7uH,6x6mm (Inductor_SMD:L_Changjiang_FNR6040S),SMD

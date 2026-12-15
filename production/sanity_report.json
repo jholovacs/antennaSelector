@@ -1,0 +1,97 @@
+{
+  "ok": true,
+  "edge_clearance_mm": 0.25,
+  "pcb": "D:\\Code\\antennaSelector\\at14-wifi-controller.kicad_pcb",
+  "findings": [
+    {
+      "severity": "INFO",
+      "check": "outline",
+      "message": "Edge.Cuts bbox (0.00,0.00)-(130.00,90.00) mm; required copper inset \u22650.25 mm"
+    },
+    {
+      "severity": "INFO",
+      "check": "edge_copper",
+      "message": "All pads inside outline with clearance"
+    },
+    {
+      "severity": "INFO",
+      "check": "edge_copper",
+      "message": "All tracks/vias inside outline with clearance"
+    },
+    {
+      "severity": "INFO",
+      "check": "footprint_db",
+      "message": "All 92 parts_db refs present on PCB"
+    },
+    {
+      "severity": "INFO",
+      "check": "footprint_db",
+      "message": "Footprints and mapped pad nets match parts_db"
+    },
+    {
+      "severity": "INFO",
+      "check": "orientation",
+      "message": "J1 at (10.0,82.0) rot=0\u00b0 nearest=bottom@8.0mm fp=TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
+    },
+    {
+      "severity": "INFO",
+      "check": "orientation",
+      "message": "J2 at (75.3,2.2) rot=180\u00b0 nearest=top@2.2mm fp=TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal"
+    },
+    {
+      "severity": "INFO",
+      "check": "orientation",
+      "message": "J3 at (95.0,87.7) rot=0\u00b0 nearest=bottom@2.3mm fp=USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
+    },
+    {
+      "severity": "INFO",
+      "check": "orientation",
+      "message": "U4 at (122.0,50.0) rot=-90\u00b0 nearest=right@8.0mm fp=ESP32-WROOM-32E"
+    },
+    {
+      "severity": "INFO",
+      "check": "orientation",
+      "message": "Edge connectors face off-board with correct footprints"
+    },
+    {
+      "severity": "INFO",
+      "check": "pad_open",
+      "message": "All multi-pad nets touch zone or sibling copper"
+    },
+    {
+      "severity": "INFO",
+      "check": "silk",
+      "message": "Reference labels are near parts and clear of their pads"
+    },
+    {
+      "severity": "INFO",
+      "check": "orphan_copper",
+      "message": "No orphan tracks/vias (all touch a pad or power pour)"
+    },
+    {
+      "severity": "INFO",
+      "check": "short",
+      "message": "No DRC shorting violations"
+    },
+    {
+      "severity": "INFO",
+      "check": "drc_unconnected_pad",
+      "message": "No pad-level DRC unconnected items"
+    },
+    {
+      "severity": "WARN",
+      "check": "drc_unconnected_zone",
+      "message": "15 zone\u2194zone unconnected reports (ignored for pass/fail)"
+    },
+    {
+      "severity": "INFO",
+      "check": "bom",
+      "message": "All BOM rows have Mfg Part #"
+    },
+    {
+      "severity": "INFO",
+      "check": "intent",
+      "message": "Product-intent contracts hold"
+    }
+  ]
+}
