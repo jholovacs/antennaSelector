@@ -1,0 +1,41 @@
+{
+  "board_mm": {
+    "width_x": 130.0,
+    "height_y": 90.0,
+    "thickness_z": 1.6,
+    "coordinate_note": "Matches KiCad: origin SW corner, +X right, +Y toward USB/front edge, y=0 is antenna/J2 edge"
+  },
+  "mounting_holes_m3": [
+    { "ref": "H1", "x": 3.5, "y": 3.5 },
+    { "ref": "H2", "x": 126.5, "y": 3.5 },
+    { "ref": "H3", "x": 3.5, "y": 86.5 },
+    { "ref": "H4", "x": 126.5, "y": 86.5 }
+  ],
+  "connectors": {
+    "J1_power": {
+      "edge": "front_usb_y_max",
+      "origin_xy": [10.0, 82.0],
+      "wire_entry": "off_front_edge",
+      "approx_body_xy_mm": [6.5, 77.5, 18.0, 86.6],
+      "opening_note": "2-pin screw terminal; expose wire face + screwdriver access from outside"
+    },
+    "J2_at14": {
+      "edge": "back_antenna_y_min",
+      "origin_xy": [75.32, 2.2],
+      "rotation_deg": 180,
+      "wire_entry": "off_back_edge",
+      "approx_body_xy_mm": [51.9, -3.2, 78.4, 7.9],
+      "opening_note": "5-pin MKDS; openings face off antenna edge"
+    },
+    "J3_usb": {
+      "edge": "front_usb_y_max",
+      "expose": false,
+      "note": "USB-C stays inside the enclosure; flash before final assembly or open the lid"
+    }
+  },
+  "tallest_parts_mm": {
+    "relays_SRD": 19.0,
+    "MKDS_J2": 14.0,
+    "ESP32_module": 3.5
+  }
+}

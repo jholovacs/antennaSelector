@@ -2,13 +2,13 @@
 
 Manufacturing-ready KiCad 8/9/10 project for a Wi-Fi remote controller driving an **AT-14** 4-way coax antenna switcher. Optimized for **PCBWay Turnkey PCB + SMT Assembly (PCBA)**.
 
-Callsign context: **KJ5SKJ**.
+Callsign: **KJ5SKJ**.
 
 ## Board summary
 
 | Item | Spec |
 |------|------|
-| Size | **130 × 90 mm** (room for 4× SRD @ 22 mm pitch + ESP32 antenna keep-out + screw J2) |
+| Size | **130 × 90 mm** |
 | Stackup | 4-layer: F.Cu / In1.Cu (GND) / In2.Cu (+12V_PWR) / B.Cu |
 | Thickness | 1.6 mm FR-4, 1 oz Cu |
 | Finish | ENIG (or HASL lead-free) |
@@ -16,23 +16,105 @@ Callsign context: **KJ5SKJ**.
 | Power | 12 V in → TPS54302 (5 V) + AP63203 (3.3 V) + AMS1117-3.3 (ESP rail) |
 | Sense | INA219AIDCNR + 0.1 Ω / 2512 shunt on relay bus |
 | Outputs | 4× SRD-05VDC-SL-C high-side 12 V to AT-14 coils |
-| AT-14 cable | **J2** Phoenix **MKDS 1,5/5-5,08** screw terminal (wires clamp directly) |
+| AT-14 cable | **J2** Phoenix **MKDS 1,5/5-5,08** (`1715750`) screw terminal |
+| 12 V inlet | **J1** MaiXu MX126 2-pin screw terminal |
+| USB | **J3** USB-C (programming / UART via CH340) |
 
-### J2 → AT-14 (5-wire)
+**Board edges (component side up):**
 
-5.08 mm Phoenix **MKDS** screw terminal on the antenna edge (`1715750`). Strip the wire and clamp under the screw — no mating plug.
+| Edge | What’s there |
+|------|----------------|
+| Front (USB) | USB-C (J3), BOOT / EN buttons, 12 V inlet (J1), fuse (F1) |
+| Back (antenna) | AT-14 screw terminal (J2) — wire openings face **off** this edge |
+| Right | ESP32 module antenna overhang |
 
-| Pin | Net | AT-14 function |
-|-----|-----|----------------|
-| 1 | GND | Coil / control common |
-| 2 | NO1 | ant1 — 10 m |
-| 3 | NO2 | ant2 — 20 m |
-| 4 | NO3 | ant3 — V/U Vert |
-| 5 | NO4 | ant4 — V/U Horiz |
+---
 
-Suggested wire: 5-conductor 18–22 AWG (or 0.5–1.5 mm²) to the AT-14 terminal block; keep runs short and away from RF coax where practical.
+## Wiring
 
-### GPIO map (ESPHome)
+### Power — J1 (12 V DC)
+
+Screw terminal on the **front / USB** edge. With the board component-side up and the USB edge toward you:
+
+| Side | Silk | Net |
+|------|------|-----|
+| **Left** | `+12V` | `+12V_IN` |
+| **Right** | `GND` | `GND` |
+
+- Use a fused or current-limited **12 V DC** supply (center/polarity as labeled — left is +).
+- Install the 5×20 mm fuse in **F1** before applying power.
+- Relays and AT-14 coils need 12 V; USB alone does **not** power the switch outputs.
+
+### AT-14 antenna switch — J2 (5-wire)
+
+Phoenix **MKDS** screw terminal on the **back / antenna** edge. Strip ~7 mm, insert from **outside** the board edge (openings face off-board), tighten the top screws. No mating plug.
+
+Follow the **silk pin numbers** (do not assume left-to-right order without looking at silk — pin 1 is toward the ESP / right side when USB is at the front):
+
+| Pin (silk) | Net | Controller → AT-14 |
+|------------|-----|-------------------|
+| **1** | GND | Coil / control common (GND) |
+| **2** | NO1 / ant1 | **10 m** |
+| **3** | NO2 / ant2 | **20 m** |
+| **4** | NO3 / ant3 | **V/U Vert** |
+| **5** | NO4 / ant4 | **V/U Horiz** |
+
+Suggested cable: 5-conductor **18–22 AWG** (0.5–1.5 mm²), keep the control cable away from RF coax where practical. Match the AT-14 control terminal labels to the table above (GND + four antenna selects).
+
+Only one antenna output is driven at a time (firmware interlocking).
+
+### USB — J3
+
+USB-C on the front edge for first flash and serial logs. Data goes through the onboard **CH340C**.
+
+---
+
+## Flashing the ESP32
+
+Firmware: [`firmware/at14-wifi-controller.yaml`](firmware/at14-wifi-controller.yaml) (GPIO map matches this PCB).
+
+### 1. One-time setup
+
+1. Install [ESPHome](https://esphome.io/) (Home Assistant add-on, or `pip install esphome`).
+2. On Windows, install a **CH340 / CH341 USB-UART** driver if the COM port does not appear.
+3. Copy secrets and edit Wi-Fi / API / OTA values:
+
+```bash
+cd firmware
+cp secrets.yaml.example secrets.yaml
+# edit secrets.yaml — wifi_ssid, wifi_password, ota_password,
+# fallback_password, api_encryption_key (openssl rand -base64 32)
+```
+
+### 2. First flash (USB)
+
+1. Apply **12 V** at J1 (recommended — CH340/`+5V` rail is fed from the board 5 V regulator when 12 V is present).
+2. Plug USB-C into **J3**.
+3. From `firmware/`:
+
+```bash
+esphome run at14-wifi-controller.yaml
+```
+
+4. If the port is stuck or the chip won’t enter download mode:
+   - Hold **BOOT** (SW1), tap **EN** (SW2 / reset), release **BOOT**, then start the flash again.
+
+Device hostname defaults to `at14-wifi-controller` (mDNS: `at14-wifi-controller.local`).
+
+### 3. Later updates (OTA)
+
+Once the board is on Wi-Fi:
+
+```bash
+cd firmware
+esphome run at14-wifi-controller.yaml --device at14-wifi-controller.local
+```
+
+### 4. Home Assistant
+
+Add the device via ESPHome / the HA API (encryption key from `secrets.yaml`). Entities include the four antenna switches, select buttons, feedback binaries, and INA219 bus current/voltage.
+
+### GPIO map (must match firmware)
 
 | GPIO | Function |
 |------|----------|
@@ -46,31 +128,39 @@ Suggested wire: 5-conductor 18–22 AWG (or 0.5–1.5 mm²) to the AT-14 termina
 | 19 | FB_VU_HORIZ (active-LOW) |
 | 21 | INA219 SDA (0x40) |
 | 22 | INA219 SCL |
+| 0 | BOOT button |
+| EN | EN / reset button |
 
 `+3V3` (AP63203) is **not** tied to the ESP module’s AMS1117 `+3V3_ESP` rail.
 
-## Firmware (ESPHome)
+---
 
-Config: `firmware/at14-wifi-controller.yaml` (GPIO map matches this PCB).
+## Enclosure
 
-```bash
-cd hardware/at14-wifi-controller/firmware
-cp secrets.yaml.example secrets.yaml   # edit Wi-Fi / OTA / API key
-esphome run at14-wifi-controller.yaml  # USB-C first flash via CH340
-# Later OTA:
-esphome run at14-wifi-controller.yaml --device at14-wifi-controller.local
-```
+3D-printed split case (mounts, J1/J2 wire openings, USB enclosed): see **[`enclosure/`](enclosure/)**.
+
+OpenSCAD source: [`enclosure/at14_enclosure.scad`](enclosure/at14_enclosure.scad).
+
+## PCBWay — what to upload
+
+From `production/`:
+
+1. **`gerbers.zip`**
+2. **`BOM_at14_controller.csv`**
+3. **`CPL_at14_controller.csv`**
+
+Order notes: **4-layer**, **130 × 90 mm**, J2 = Phoenix **1715750** (MKDS screw terminal, not MSTBA).
+
+---
 
 ## Verify before fab (required)
-
-Intent + usability tests (screw terminal vs pluggable, wire/USB access, drive chains, firmware GPIOs):
 
 ```bash
 "/c/Program Files/KiCad/10.0/bin/python.exe" scripts/verify_intent.py
 "/c/Program Files/KiCad/10.0/bin/python.exe" scripts/sanity_check.py
 ```
 
-`verify_intent.py` must PASS before treating gerbers as orderable. It fails the MSTBA-as-J2 mistake and inland-facing connectors on purpose.
+`verify_intent.py` must PASS before treating gerbers as orderable (blocks MSTBA-as-J2 and inland-facing connectors).
 
 ## Regenerate PCB / production
 
@@ -87,23 +177,17 @@ cd scripts
 
 | File | Purpose |
 |------|---------|
-| `BOM_at14_controller.csv` | PCBWay BOM columns |
+| `BOM_at14_controller.csv` | PCBWay BOM |
 | `ACCESSORIES_at14.csv` | Field accessories (empty — J2 is screw terminal) |
 | `CPL_at14_controller.csv` | Centroid / PnP |
 | `gerbers.zip` | Gerbers + Excellon drill |
-| `drc_report.json` / `erc_report.json` | Validation |
+| `previews/` | Assembled / edge renders for review |
+| `drc_report.json` / `sanity_report.txt` | Validation |
 
-## Notes / finish before PCBWay order
+## Design notes
 
-- Board is **130×90 mm** so 4× SRD relays (22 mm pitch), BOOT/EN buttons, and the ESP32 keep-out are not jammed together — Freerouting needs that air gap.
+- Board is **130×90 mm** so 4× SRD relays (22 mm pitch), BOOT/EN, and ESP32 keep-out are not jammed together.
 - ESP32-WROOM-32E is rotated **270°** (antenna keep-out off the right edge).
 - INA219 pad map follows the **TI DCN datasheet** (A0/A1→GND → I2C `0x40`).
-- Power planes (`GND`, `+5V`, `+3V3`, `+12V_PROT`, `+12V_RELAY_BUS`) are zone-filled.
-
-### Routing status
-
-`run_freerouting.py` autoroutes the board then adds power pours / GND vias. **CH340 VCC (U6 pin 16) is on board `+5V`**, so USB serial works whenever 12 V is present — no ratsnest through the USB-C pad field.
-
-USB-C **VBUS** pads on J3 stay on `+5V_USB` (A/B pairs share sites). Tying the two VBUS columns across CC/D+/D− is optional for this host port; Freerouting may leave one VBUS–VBUS ratsnest — safe to ignore or bridge later with a 0 Ω in open copper.
-
-Silk/courtyard warnings are usually cosmetic; **shorts** are the ones that matter before fab.
+- **CH340 VCC** is on board `+5V`, so USB serial expects **12 V present** on J1 for a live UART bridge.
+- Silk/courtyard warnings are usually cosmetic; **shorts** matter before fab.

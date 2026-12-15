@@ -1,11 +1,18 @@
 # ESPHome firmware for AT-14 Wi-Fi Antenna Switch Controller (KJ5SKJ)
-# Matches PCB GPIO map in hardware/at14-wifi-controller/
+# Matches PCB GPIO map in repo README / at14-wifi-controller.kicad_pcb
 #
-# Flash (USB-C / CH340):
+# Setup:
+#   cd firmware
+#   cp secrets.yaml.example secrets.yaml   # edit Wi-Fi / OTA / API key
+#
+# First flash (USB-C / CH340 on J3; apply 12 V on J1):
 #   esphome run at14-wifi-controller.yaml
+#   If needed: hold BOOT, tap EN, release BOOT, retry
 #
-# OTA after first flash (set wifi + api password below):
+# OTA after first flash:
 #   esphome run at14-wifi-controller.yaml --device at14-wifi-controller.local
+#
+# Wiring: see README — J1 left=+12V / right=GND; J2 silk pins 1–5 → AT-14
 
 esphome:
   name: at14-wifi-controller
